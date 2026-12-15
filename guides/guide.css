@@ -11,10 +11,11 @@
   --surface: #13131a;
   --border: #1e1e2e;
   --accent: #ff5c5c;
+  --accent-strong: #d93636;   /* red for buttons with white text (WCAG AA) */
   --accent2: #ff9a3c;
   --text: #f0eee8;
   --body: #b4b3c2;
-  --muted: #6b6b80;
+  --muted: #8a8a9e;
   --green: #3cffa5;
 }
 
@@ -51,7 +52,7 @@ code { font-family: inherit; font-size: 13px; background: var(--surface); border
 .cta { margin-top: 48px; padding: 26px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
 .cta h2 { margin: 0; font-size: 20px; }
 .cta p { color: var(--body); }
-.cta-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; background: var(--accent); color: #fff; border-radius: 10px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.02em; text-decoration: none; transition: transform 0.15s, opacity 0.15s; }
+.cta-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; background: var(--accent-strong); color: #fff; border-radius: 10px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.02em; text-decoration: none; transition: transform 0.15s, opacity 0.15s; }
 .cta-btn:hover { color: #fff; opacity: 0.92; transform: translateY(-2px); }
 .cta small { font-size: 12px; color: var(--muted); }
 
