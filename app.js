@@ -281,10 +281,28 @@ function latestTime(times) {
   return times.reduce((max, t) => (Number.isFinite(t) && t > max ? t : max), 0);
 }
 
+// The ZIP reader (JSZip, ~100 KB, served from this site) is only fetched the
+// first time someone adds a ZIP, so the page itself loads faster. Resolves to
+// the library, or null if it could not be loaded.
+let zipLibPromise = null;
+function loadZipLib() {
+  if (window['JSZip']) return Promise.resolve(window['JSZip']);
+  if (!zipLibPromise) {
+    zipLibPromise = new Promise(resolve => {
+      const tag = document.createElement('script');
+      tag.src = 'lib/jszip.min.js';
+      tag.onload = () => resolve(window['JSZip'] || null);
+      tag.onerror = () => { zipLibPromise = null; resolve(null); };   // allow a retry
+      document.head.appendChild(tag);
+    });
+  }
+  return zipLibPromise;
+}
+
 // Reads the followers and following lists out of an export ZIP without
 // touching the analysis on screen. Throws if the file is not a readable ZIP.
 async function readZipLists(file) {
-  const ZipLib = window['JSZip'];
+  const ZipLib = await loadZipLib();
   if (!ZipLib) throw new Error('nozip');
   const zip = await ZipLib.loadAsync(await readFileAsArrayBuffer(file));
   const followerEntries = [];
@@ -323,8 +341,8 @@ let currentExportDate = 0;
 
 // A ZIP is a whole export, so the lists it holds replace what was loaded.
 async function handleZip(file) {
-  if (!window['JSZip']) {
-    note('✗ ZIP support did not load. Unzip the export and drop the followers and following files instead.', 'error');
+  if (!(await loadZipLib())) {
+    note('✗ ZIP support did not load. Unzip the export and add the followers and following files instead.', 'error');
     return;
   }
   try {
@@ -335,7 +353,7 @@ async function handleZip(file) {
     if (allFollowers.length || allFollowing.length) currentExportDate = date;
 
     if (!allFollowers.length && !allFollowing.length) {
-      note('✗ No followers or following lists found in ' + shortName(file.name) + '. Export “Followers and following” from Instagram, then drop that ZIP.', 'error');
+      note('✗ No followers or following lists found in ' + shortName(file.name) + '. Export “Followers and following” from Instagram, then add that ZIP.', 'error');
     } else {
       const bits = [];
       if (allFollowers.length) bits.push(folCount + ' followers file(s)');
@@ -343,7 +361,7 @@ async function handleZip(file) {
       note('✓ Read ' + bits.join(' and ') + ' from ' + shortName(file.name), 'ok');
     }
   } catch (err) {
-    note('✗ Could not read ' + shortName(file.name) + '. Try unzipping it and dropping the files inside.', 'error');
+    note('✗ Could not read ' + shortName(file.name) + '. Try unzipping it and adding the files inside.', 'error');
   }
 }
 

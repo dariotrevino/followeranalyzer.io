@@ -17,12 +17,12 @@
   blocked (the browser console shows what was refused).
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.google.com https://*.g.doubleclick.net; connect-src https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com https://*.g.doubleclick.net; base-uri 'none'; form-action 'none'" />
-<title>Follower Analyzer — Who Doesn't Follow You Back on Instagram</title>
+<title>Follower Analyzer for Instagram – See Who Doesn't Follow You Back</title>
 <meta name="description" content="Free, unlimited Instagram follower analyzer. See who unfollowed you and find who you follow that does not follow you back, fans you do not follow, and mutuals. Runs in your browser. Your export files are never uploaded." />
 <link rel="canonical" href="https://followeranalyzer.io/" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://followeranalyzer.io/" />
-<meta property="og:title" content="Follower Analyzer — Instagram Not Following Back" />
+<meta property="og:title" content="Follower Analyzer for Instagram – See Who Doesn't Follow You Back" />
 <meta property="og:description" content="Find who does not follow you back on Instagram. Drop your Instagram data export (ZIP, JSON, or HTML) — everything runs locally in your browser." />
 <meta property="og:site_name" content="Follower Analyzer" />
 <meta property="og:image" content="https://followeranalyzer.io/og-image.png" />
@@ -31,11 +31,11 @@
 <meta property="og:image:alt" content="Follower Analyzer: see who doesn't follow you back on Instagram" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://followeranalyzer.io/og-image.png" />
-<meta name="twitter:title" content="Follower Analyzer — Instagram Not Following Back" />
+<meta name="twitter:title" content="Follower Analyzer for Instagram – See Who Doesn't Follow You Back" />
 <meta name="twitter:description" content="Find who does not follow you back on Instagram. Free and unlimited, private, runs entirely in your browser." />
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XJJ4FBPKLH"></script>
-<script src="analytics.js"></script>
+<script defer src="analytics.js"></script>
 <!-- Icons. Bing, Edge and older browsers only use favicon.ico; modern browsers
      prefer the SVG; Google's results want a square PNG at a multiple of 48px;
      iPhones use apple-touch-icon when the site is saved to the home screen. -->
@@ -47,8 +47,6 @@
 <!-- Start the heading and body fonts downloading right away instead of after the CSS is parsed -->
 <link rel="preload" href="fonts/syne-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/dm-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-<!-- JSZip 3.10.1, served from this site instead of a CDN -->
-<script defer src="lib/jszip.min.js"></script>
 <style>
   /* Fonts are served from this site (see fonts/ for licenses), not Google Fonts */
   @font-face { font-family: 'Syne'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('fonts/syne-latin-wght-normal.woff2') format('woff2'); }
@@ -71,6 +69,7 @@
     --body: #b9b8c6;
     --muted: #7d7d92;
     --accent: #ff5c5c;
+    --accent-strong: #d93636;   /* red for buttons with white text (WCAG AA) */
     --accent2: #ff9a3c;
     --green: #3cffa5;
     --blue: #5ca8ff;
@@ -154,8 +153,8 @@
   #uploadNote { display: flex; flex-direction: column; gap: 4px; align-items: center; max-width: 440px; line-height: 1.5; }
   #uploadNote:empty { display: none; }
 
-  .analyze-btn { width: 100%; margin-top: 14px; padding: 16px; background: var(--accent); color: #fff; border: none; border-radius: 12px; font-family: var(--display); font-size: 16px; font-weight: 700; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 10px 30px -10px rgba(255,92,92,0.6); transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s, background 0.2s; }
-  .analyze-btn:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 14px 34px -10px rgba(255,92,92,0.75); }
+  .analyze-btn { width: 100%; margin-top: 14px; padding: 16px; background: var(--accent-strong); color: #fff; border: none; border-radius: 12px; font-family: var(--display); font-size: 16px; font-weight: 700; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 10px 30px -10px rgba(217,54,54,0.65); transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s, background 0.2s; }
+  .analyze-btn:not(:disabled):hover { transform: translateY(-1px); background: #e03c3c; box-shadow: 0 14px 34px -10px rgba(217,54,54,0.8); }
   .analyze-btn:disabled { background: var(--surface-2); color: var(--muted); box-shadow: none; cursor: not-allowed; border: 1px solid var(--border); }
   .reset-row { text-align: center; margin-top: 10px; }
   .tool-foot { margin-top: 14px; display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
@@ -252,7 +251,7 @@
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
   .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 12px; }
-  .panel-title { font-family: var(--display); font-size: 17px; font-weight: 700; color: var(--text); }
+  .panel-title { font-family: var(--display); font-size: 17px; font-weight: 700; color: var(--text); margin: 0; letter-spacing: 0; line-height: 1.3; }
   .panel-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .search-box, .sort-select { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 12px; color: var(--text); font-family: var(--sans); font-size: 14px; outline: none; transition: border-color 0.2s; }
   .search-box { width: 220px; }
@@ -357,6 +356,8 @@
   .support-card strong { color: var(--text); font-family: var(--display); font-size: 15px; }
   .support-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
+  .about-text { display: flex; flex-direction: column; gap: 12px; font-size: 15.5px; line-height: 1.7; color: var(--body); max-width: 680px; }
+
   /* ── FAQ ── */
   .faq-list { display: flex; flex-direction: column; gap: 8px; }
   .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color 0.15s; }
@@ -423,6 +424,8 @@
     </nav>
   </header>
 
+  <main id="main">
+
   <div class="restore-banner" id="restoreBanner">
     <div class="restore-text">
       <strong>Restore last analysis?</strong>
@@ -436,7 +439,7 @@
 
   <section class="hero">
     <div class="pitch">
-      <p class="eyebrow">Instagram follower checker</p>
+      <p class="eyebrow">Follower Analyzer for Instagram</p>
       <h1>See who doesn't <span class="hl">follow you back</span></h1>
       <p class="lead">Add the data export Instagram gives you and see who doesn't follow you back, who you don't follow back, and your mutuals in seconds. Add an older export too, and see who unfollowed you.</p>
       <ul class="trust">
@@ -512,15 +515,15 @@
     </label>
 
     <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="ghosts" role="tab" aria-selected="true"><span class="tab-label">Not following you back</span> <span class="tab-count" id="countGhosts"></span></button>
-      <button class="tab-btn" data-tab="reverse" role="tab" aria-selected="false"><span class="tab-label">You don't follow back</span> <span class="tab-count" id="countReverse"></span></button>
-      <button class="tab-btn" data-tab="mutuals" role="tab" aria-selected="false"><span class="tab-label">Mutuals</span> <span class="tab-count" id="countMutuals"></span></button>
-      <button class="tab-btn" data-tab="unfollowed" role="tab" aria-selected="false"><span class="tab-label">Unfollowed you</span> <span class="tab-count" id="countUnfollowed"></span><span class="tab-new">New</span></button>
+      <button class="tab-btn active" data-tab="ghosts" id="tab-ghosts" aria-controls="panel-ghosts" role="tab" aria-selected="true"><span class="tab-label">Not following you back</span> <span class="tab-count" id="countGhosts"></span></button>
+      <button class="tab-btn" data-tab="reverse" id="tab-reverse" aria-controls="panel-reverse" role="tab" aria-selected="false"><span class="tab-label">You don't follow back</span> <span class="tab-count" id="countReverse"></span></button>
+      <button class="tab-btn" data-tab="mutuals" id="tab-mutuals" aria-controls="panel-mutuals" role="tab" aria-selected="false"><span class="tab-label">Mutuals</span> <span class="tab-count" id="countMutuals"></span></button>
+      <button class="tab-btn" data-tab="unfollowed" id="tab-unfollowed" aria-controls="panel-unfollowed" role="tab" aria-selected="false"><span class="tab-label">Unfollowed you</span> <span class="tab-count" id="countUnfollowed"></span><span class="tab-new">New</span></button>
     </div>
 
-    <div class="tab-panel active" id="panel-ghosts">
+    <div class="tab-panel active" id="panel-ghosts" role="tabpanel" aria-labelledby="tab-ghosts">
       <div class="panel-header">
-        <div class="panel-title">People you follow who don't follow back</div>
+        <h2 class="panel-title">People you follow who don't follow back</h2>
         <div class="panel-controls">
           <select class="sort-select" id="sortGhosts" aria-label="Sort this list">
             <option value="newest">Newest first</option>
@@ -552,9 +555,9 @@
       </div>
     </div>
 
-    <div class="tab-panel" id="panel-reverse">
+    <div class="tab-panel" id="panel-reverse" role="tabpanel" aria-labelledby="tab-reverse">
       <div class="panel-header">
-        <div class="panel-title">People following you that you don't follow back</div>
+        <h2 class="panel-title">People following you that you don't follow back</h2>
         <div class="panel-controls">
           <select class="sort-select" id="sortReverse" aria-label="Sort this list">
             <option value="newest">Newest first</option>
@@ -572,9 +575,9 @@
       </div>
     </div>
 
-    <div class="tab-panel" id="panel-mutuals">
+    <div class="tab-panel" id="panel-mutuals" role="tabpanel" aria-labelledby="tab-mutuals">
       <div class="panel-header">
-        <div class="panel-title">People you follow who also follow you back</div>
+        <h2 class="panel-title">People you follow who also follow you back</h2>
         <div class="panel-controls">
           <select class="sort-select" id="sortMutuals" aria-label="Sort this list">
             <option value="newest">Newest first</option>
@@ -592,10 +595,10 @@
       </div>
     </div>
 
-    <div class="tab-panel" id="panel-unfollowed">
+    <div class="tab-panel" id="panel-unfollowed" role="tabpanel" aria-labelledby="tab-unfollowed">
       <div id="compareStart">
         <div class="compare-intro">
-          <div class="panel-title">See who unfollowed you</div>
+          <h2 class="panel-title">See who unfollowed you</h2>
           <p>Add an Instagram export you downloaded before this one. Its followers are compared with today's to show who left and who's new. It's read on your device, just like this one.</p>
         </div>
         <div class="drop-zone compare-zone" id="compareZone">
@@ -611,7 +614,7 @@
       <div id="compareResults" hidden>
         <div class="panel-header">
           <div>
-            <div class="panel-title">Who unfollowed you</div>
+            <h2 class="panel-title">Who unfollowed you</h2>
             <div class="compare-summary" id="compareSummary"></div>
           </div>
           <button type="button" class="text-btn" id="compareAgain">Compare with a different export</button>
@@ -657,8 +660,8 @@
         <span class="must">Set date range to All time</span>
       </li>
       <li>
-        <h3>Drop the ZIP here</h3>
-        <p>Instagram emails you when it's ready. Drop the ZIP as-is; there's nothing to unzip.</p>
+        <h3>Add the ZIP here</h3>
+        <p>Instagram emails you when it's ready. Add the ZIP as-is; there's nothing to unzip.</p>
       </li>
       <li>
         <h3>See your lists</h3>
@@ -686,12 +689,21 @@
           </span>
         </div>
         <div class="step"><span class="step-num">7</span><span class="step-body">Tap <strong>Start export</strong> and wait for Instagram to process it (usually a few minutes, sometimes longer)</span></div>
-        <div class="step"><span class="step-num">8</span><span class="step-body"><strong>Download</strong> the ZIP when it's ready and <a href="#tool">drop it above</a>. You can also unzip it and drop just the followers and following files</span></div>
+        <div class="step"><span class="step-num">8</span><span class="step-body"><strong>Download</strong> the ZIP when it's ready and <a href="#tool">add it above</a>. You can also unzip it and add just the followers and following files</span></div>
         <div class="tip">
-          <strong>What we look for:</strong> files under <code>connections/followers_and_following/</code> in the ZIP (nested folders are fine). We load every <strong>followers_1</strong>, <strong>followers_2</strong>, … and <strong>following</strong> file, in JSON or HTML. Files dropped on their own are matched by name.
+          <strong>What we look for:</strong> files under <code>connections/followers_and_following/</code> in the ZIP (nested folders are fine). We load every <strong>followers_1</strong>, <strong>followers_2</strong>, … and <strong>following</strong> file, in JSON or HTML. Files added on their own are matched by name.
         </div>
       </div>
     </details>
+  </section>
+
+  <section class="section narrow" id="about">
+    <p class="section-kicker">About</p>
+    <h2>What is Follower Analyzer?</h2>
+    <div class="about-text">
+      <p>Follower Analyzer is a free follower analyzer for Instagram. It compares your followers and following lists from Instagram's own data export, in JSON or HTML, and shows who doesn't follow you back, who you don't follow back and your mutuals. Add an older export too and it shows who unfollowed you.</p>
+      <p>It works as an Instagram followers and following checker without a login, a password or an app to install. Your export is read in your browser and never leaves your device, and you can check as often as you like.</p>
+    </div>
   </section>
 
   <section class="section narrow" id="faq">
@@ -700,7 +712,7 @@
     <div class="faq-list">
     <details class="faq-item">
       <summary>How do I see who doesn't follow me back on Instagram?</summary>
-      <div class="faq-answer">Export your followers and following data from Instagram (Account Center, then Your Information and Permissions, then Export your information) with the date range set to <strong>All time</strong>. Drop the ZIP, or the followers and following files, onto this page. You'll get three lists: people who don't follow you back, people you don't follow back, and mutuals.</div>
+      <div class="faq-answer">Export your followers and following data from Instagram (Accounts Center, then Your information and permissions, then Export your information) with the date range set to <strong>All time</strong>. Add the ZIP, or the followers and following files, on this page. You'll get three lists: people who don't follow you back, people you don't follow back, and mutuals.</div>
     </details>
     <details class="faq-item">
       <summary>Can I see who unfollowed me on Instagram?</summary>
@@ -758,6 +770,8 @@
     </ul>
   </section>
 
+  </main>
+
   <footer class="site-footer narrow">
     <p>Follower Analyzer is a free, private tool. Your export is analyzed in your browser and never uploaded. Not affiliated with or endorsed by Instagram or Meta.</p>
     <nav aria-label="Footer">
@@ -794,7 +808,7 @@
       "name": "How do I see who doesn't follow me back on Instagram?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Export your followers and following data from Instagram with the date range set to All time, then drop the ZIP or the files onto Follower Analyzer. You get lists of who doesn't follow you back, who you don't follow back, and mutuals."
+        "text": "Export your followers and following data from Instagram with the date range set to All time, then add the ZIP or the files on Follower Analyzer. You get lists of who doesn't follow you back, who you don't follow back, and mutuals."
       }
     },
     {
@@ -873,12 +887,14 @@
 }
 </script>
 
-<script src="app.js"></script>
+<script defer src="app.js"></script>
 
 <!-- Floating coffee button -->
+<aside aria-label="Support Follower Analyzer">
 <a class="coffee-float" href="https://buymeacoffee.com/dariotrevino" target="_blank" rel="noopener" data-coffee="floating" aria-label="Buy me a coffee">
   <span class="cup" aria-hidden="true">☕</span>
   <span class="coffee-text">Buy me a coffee</span>
 </a>
+</aside>
 </body>
 </html>
