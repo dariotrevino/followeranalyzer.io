@@ -3,12 +3,33 @@
   <url>
     <loc>https://followeranalyzer.io/</loc>
     <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://followeranalyzer.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://followeranalyzer.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://followeranalyzer.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://followeranalyzer.io/"/>
+  </url>
+  <url>
+    <loc>https://followeranalyzer.io/es/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://followeranalyzer.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://followeranalyzer.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://followeranalyzer.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://followeranalyzer.io/"/>
+  </url>
+  <url>
+    <loc>https://followeranalyzer.io/pt/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://followeranalyzer.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://followeranalyzer.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://followeranalyzer.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://followeranalyzer.io/"/>
   </url>
   <url>
     <loc>https://followeranalyzer.io/guides/instagram-unfollow-notifications/</loc>
     <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://followeranalyzer.io/guides/instagram-unfollow-notifications/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://followeranalyzer.io/es/guias/notificaciones-dejar-de-seguir-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://followeranalyzer.io/pt/guias/notificacoes-deixar-de-seguir-instagram/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://followeranalyzer.io/guides/instagram-unfollow-notifications/"/>
   </url>
   <url>
@@ -16,6 +37,15 @@
     <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://followeranalyzer.io/guides/instagram-unfollow-notifications/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://followeranalyzer.io/es/guias/notificaciones-dejar-de-seguir-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://followeranalyzer.io/pt/guias/notificacoes-deixar-de-seguir-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://followeranalyzer.io/guides/instagram-unfollow-notifications/"/>
+  </url>
+  <url>
+    <loc>https://followeranalyzer.io/pt/guias/notificacoes-deixar-de-seguir-instagram/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://followeranalyzer.io/guides/instagram-unfollow-notifications/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://followeranalyzer.io/es/guias/notificaciones-dejar-de-seguir-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://followeranalyzer.io/pt/guias/notificacoes-deixar-de-seguir-instagram/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://followeranalyzer.io/guides/instagram-unfollow-notifications/"/>
   </url>
   <url>
@@ -23,6 +53,7 @@
     <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://followeranalyzer.io/guides/see-who-unfollowed-you-on-instagram/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://followeranalyzer.io/es/guias/ver-quien-te-dejo-de-seguir-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://followeranalyzer.io/pt/guias/ver-quem-deixou-de-seguir-instagram/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://followeranalyzer.io/guides/see-who-unfollowed-you-on-instagram/"/>
   </url>
   <url>
@@ -30,6 +61,15 @@
     <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://followeranalyzer.io/guides/see-who-unfollowed-you-on-instagram/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://followeranalyzer.io/es/guias/ver-quien-te-dejo-de-seguir-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://followeranalyzer.io/pt/guias/ver-quem-deixou-de-seguir-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://followeranalyzer.io/guides/see-who-unfollowed-you-on-instagram/"/>
+  </url>
+  <url>
+    <loc>https://followeranalyzer.io/pt/guias/ver-quem-deixou-de-seguir-instagram/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://followeranalyzer.io/guides/see-who-unfollowed-you-on-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://followeranalyzer.io/es/guias/ver-quien-te-dejo-de-seguir-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://followeranalyzer.io/pt/guias/ver-quem-deixou-de-seguir-instagram/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://followeranalyzer.io/guides/see-who-unfollowed-you-on-instagram/"/>
   </url>
 </urlset>

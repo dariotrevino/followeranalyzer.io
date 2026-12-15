@@ -1,3 +1,24 @@
+// ── Language ───────────────────────────────────────────────────────────────
+//
+// The page's language comes from <html lang>. Every message this script shows
+// goes through t(key, English, values): the English text written here is the
+// default, and /es/ and /pt/ load /i18n/<lang>.js first, which supplies the
+// translations. Those files are generated from locales/<lang>.json by
+// tools/build-locales.mjs, which also refuses to build if a message here has
+// no translation or its English changed since it was translated.
+const LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+const LOCALE = { en: 'en-US', es: 'es', pt: 'pt-BR' }[LANG] || 'en-US';
+const STRINGS = (window.FA_STRINGS && window.FA_STRINGS.lang === LANG) ? window.FA_STRINGS.strings : {};
+
+function t(key, english, values) {
+  let text = Object.prototype.hasOwnProperty.call(STRINGS, key) ? STRINGS[key] : english;
+  if (values) text = text.replace(/\{(\w+)\}/g, (m, k) => (Object.prototype.hasOwnProperty.call(values, k) ? values[k] : m));
+  return text;
+}
+
+// Numbers and dates in the page's language (1,234 in English, 1.234 in Spanish).
+const num = n => Number(n).toLocaleString(LOCALE);
+
 let followersData = null;
 let followingData = null;
 let ghostList = [];
@@ -26,8 +47,8 @@ const analyzeBtn = document.getElementById('analyzeBtn');
 const rememberToggle = document.getElementById('rememberToggle');
 const rememberHint = document.getElementById('rememberHint');
 const REMEMBER_HINT_OFF = rememberHint.textContent;
-const REMEMBER_HINT_ON = 'Saved in this browser only. Untick to delete the saved copy.';
-const REMEMBER_HINT_FAILED = 'This browser would not save it (storage is full or blocked).';
+const REMEMBER_HINT_ON = t('remember_on', 'Saved in this browser only. Untick to delete the saved copy.');
+const REMEMBER_HINT_FAILED = t('remember_failed', 'This browser would not save it (storage is full or blocked).');
 
 
 // ── Untrusted input ────────────────────────────────────────────────────────
@@ -161,7 +182,7 @@ function parseJSON(jsonText) {
     if (Number.isFinite(stamp) && stamp > 0) {
       const d = new Date(stamp * 1000);
       if (!isNaN(d)) {
-        dateText = d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        dateText = d.toLocaleDateString(LOCALE, { year: 'numeric', month: 'short', day: 'numeric' });
         ts = stamp * 1000;
       }
     }
@@ -236,16 +257,18 @@ let analyzed = false;
 
 // Rewrites the three status lines and the buttons from the current state.
 function updateZoneUI() {
-  followersStatus.textContent = followersData ? ('✓ ' + followersData.length + ' followers loaded') : '';
-  followingStatus.textContent = followingData ? ('✓ ' + followingData.length + ' following loaded') : '';
+  followersStatus.textContent = followersData ? t('followers_loaded', '✓ {n} followers loaded', { n: num(followersData.length) }) : '';
+  followingStatus.textContent = followingData ? t('following_loaded', '✓ {n} following loaded', { n: num(followingData.length) }) : '';
   uploadStatus.classList.remove('error', 'warn');
   uploadZone.classList.remove('loaded', 'partial');
   if (followersData && followingData) {
     uploadZone.classList.add('loaded');
-    uploadStatus.textContent = 'Ready to analyze';
+    uploadStatus.textContent = t('ready', 'Ready to analyze');
   } else if (followersData || followingData) {
     uploadZone.classList.add('partial');
-    uploadStatus.textContent = 'Still need ' + (!followersData ? 'followers' : 'following') + ' file(s)';
+    uploadStatus.textContent = !followersData
+      ? t('need_followers', 'Still need followers file(s)')
+      : t('need_following', 'Still need following file(s)');
     uploadStatus.classList.add('warn');
   } else {
     uploadStatus.textContent = '';
@@ -290,7 +313,7 @@ function loadZipLib() {
   if (!zipLibPromise) {
     zipLibPromise = new Promise(resolve => {
       const tag = document.createElement('script');
-      tag.src = 'lib/jszip.min.js';
+      tag.src = '/lib/jszip.min.js';
       tag.onload = () => resolve(window['JSZip'] || null);
       tag.onerror = () => { zipLibPromise = null; resolve(null); };   // allow a retry
       document.head.appendChild(tag);
@@ -342,7 +365,7 @@ let currentExportDate = 0;
 // A ZIP is a whole export, so the lists it holds replace what was loaded.
 async function handleZip(file) {
   if (!(await loadZipLib())) {
-    note('✗ ZIP support did not load. Unzip the export and add the followers and following files instead.', 'error');
+    note(t('zip_lib_failed', '✗ ZIP support did not load. Unzip the export and add the followers and following files instead.'), 'error');
     return;
   }
   try {
@@ -353,15 +376,15 @@ async function handleZip(file) {
     if (allFollowers.length || allFollowing.length) currentExportDate = date;
 
     if (!allFollowers.length && !allFollowing.length) {
-      note('✗ No followers or following lists found in ' + shortName(file.name) + '. Export “Followers and following” from Instagram, then add that ZIP.', 'error');
+      note(t('zip_empty', '✗ No followers or following lists found in {file}. Export “Followers and following” from Instagram, then add that ZIP.', { file: shortName(file.name) }), 'error');
     } else {
       const bits = [];
-      if (allFollowers.length) bits.push(folCount + ' followers file(s)');
-      if (allFollowing.length) bits.push(fingCount + ' following file(s)');
-      note('✓ Read ' + bits.join(' and ') + ' from ' + shortName(file.name), 'ok');
+      if (allFollowers.length) bits.push(t('n_followers_files', '{n} followers file(s)', { n: num(folCount) }));
+      if (allFollowing.length) bits.push(t('n_following_files', '{n} following file(s)', { n: num(fingCount) }));
+      note(t('zip_read', '✓ Read {parts} from {file}', { parts: bits.join(t('and', ' and ')), file: shortName(file.name) }), 'ok');
     }
   } catch (err) {
-    note('✗ Could not read ' + shortName(file.name) + '. Try unzipping it and adding the files inside.', 'error');
+    note(t('zip_unreadable', '✗ Could not read {file}. Try unzipping it and adding the files inside.', { file: shortName(file.name) }), 'error');
   }
 }
 
@@ -381,21 +404,21 @@ async function processDrop(files) {
     try {
       const users = parseFile(await readFile(file), file.name);
       if (!users.length) {
-        note('✗ No accounts found in ' + shortName(file.name) + '. Is it the right file?', 'error');
+        note(t('file_empty', '✗ No accounts found in {file}. Is it the right file?', { file: shortName(file.name) }), 'error');
       } else {
         if (kind === 'followers') followersData = mergeUsers(followersData, users);
         else followingData = mergeUsers(followingData, users);
         currentExportDate = 0;   // loose files: when the export was made is unknown
       }
     } catch {
-      note('✗ Could not read ' + shortName(file.name) + '.', 'error');
+      note(t('file_unreadable', '✗ Could not read {file}.', { file: shortName(file.name) }), 'error');
     }
   }
 
   if (skipped.length) {
     const shown = skipped.slice(0, 3).map(shortName).join(', ');
-    const more = skipped.length > 3 ? ' and ' + (skipped.length - 3) + ' more' : '';
-    note('Ignored ' + skipped.length + ' file(s) that are not followers or following lists: ' + shown + more + '.', 'warn');
+    const more = skipped.length > 3 ? t('and_n_more', ' and {n} more', { n: num(skipped.length - 3) }) : '';
+    note(t('files_ignored', 'Ignored {n} file(s) that are not followers or following lists: {files}.', { n: num(skipped.length), files: shown + more }), 'warn');
   }
 
   updateZoneUI();
@@ -509,8 +532,10 @@ function runAnalysis(options) {
 function showSupportPrompts() {
   const n = ghostList.length;
   document.getElementById('bannerHook').textContent = n === 0
-    ? 'Everyone you follow follows you back. Nice.'
-    : 'You just found ' + n.toLocaleString() + (n === 1 ? ' account that doesn’t' : ' accounts that don’t') + ' follow you back.';
+    ? t('hook_none', 'Everyone you follow follows you back. Nice.')
+    : n === 1
+      ? t('hook_one', 'You just found 1 account that doesn’t follow you back.')
+      : t('hook_many', 'You just found {n} accounts that don’t follow you back.', { n: num(n) });
   setTimeout(() => document.getElementById('coffeeBanner').classList.add('visible'), 900);
 
   // Nudge the floating button open for a few seconds so phone visitors, who
@@ -609,12 +634,13 @@ function offerRestore() {
   if (!saved || !Array.isArray(saved.ghosts) || !Array.isArray(saved.reverse)) return;
   const banner = document.getElementById('restoreBanner');
   const when = saved.savedAt ? new Date(saved.savedAt) : null;
-  const whenStr = when ? when.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '';
+  const whenStr = when ? when.toLocaleString(LOCALE, { dateStyle: 'medium', timeStyle: 'short' }) : '';
   const c = saved.counts || {};
   document.getElementById('restoreMeta').textContent =
-    ' ' + (c.ghosts != null ? c.ghosts : saved.ghosts.length) + ' not following back · ' +
-    (c.mutuals != null ? c.mutuals : (saved.mutuals || []).length) + ' mutuals' +
-    (whenStr ? (' · saved ' + whenStr) : '');
+    t('restore_meta', ' {ghosts} not following back · {mutuals} mutuals', {
+      ghosts: num(c.ghosts != null ? c.ghosts : saved.ghosts.length),
+      mutuals: num(c.mutuals != null ? c.mutuals : (saved.mutuals || []).length)
+    }) + (whenStr ? t('restore_saved', ' · saved {when}', { when: whenStr }) : '');
   banner.classList.add('visible');
 
   document.getElementById('restoreBtn').onclick = () => {
@@ -676,14 +702,16 @@ function renderList(list, listId, mode) {
   const isReverse = mode === 'reverse';
   const isMutual = mode === 'mutual';
   if (list.length === 0) {
-    const msg = isMutual ? 'No mutual follows found.' : isReverse ? 'You follow everyone back!' : 'Everyone follows you back!';
+    const msg = isMutual ? t('empty_mutuals', 'No mutual follows found.')
+      : isReverse ? t('empty_reverse', 'You follow everyone back!')
+      : t('empty_ghosts', 'Everyone follows you back!');
     const emoji = isMutual ? '🤝' : isReverse ? '🤝' : '🎉';
-    el.innerHTML = '<div class="empty-state"><div class="big">' + emoji + '</div>' + msg + '<br>(or no matches found)</div>';
+    el.innerHTML = '<div class="empty-state"><div class="big">' + emoji + '</div>' + esc(msg) + '<br>' + esc(t('empty_or_search', '(or no matches found)')) + '</div>';
     return;
   }
   const cardClass = isMutual ? ' mutual-hover' : isReverse ? ' blue-hover' : '';
   const avatarClass = isMutual ? ' purple' : isReverse ? ' blue' : '';
-  const metaLabel = isReverse ? 'Followed you' : 'You followed';
+  const metaLabel = isReverse ? t('meta_followed_you', 'Followed you') : t('meta_you_followed', 'You followed');
   el.innerHTML = list.map((u, i) => userCardHTML(u, i, { cardClass, avatarClass, metaLabel })).join('');
 }
 
@@ -700,7 +728,7 @@ function userCardHTML(u, i, opts) {
           ${u.date ? `<div class="user-meta">${esc(o.metaLabel)} ${esc(u.date)}</div>` : ''}
         </div>
       </div>
-      <a class="user-link" href="${esc(u.href)}" target="_blank" rel="noopener">View Profile ↗</a>
+      <a class="user-link" href="${esc(u.href)}" target="_blank" rel="noopener">${esc(t('view_profile', 'View Profile ↗'))}</a>
     </div>`;
 }
 
@@ -747,7 +775,7 @@ function renderNamedList(name) {
 
 function renderAllLists() {
   for (const name of Object.keys(LISTS)) {
-    document.getElementById(LISTS[name].count).textContent = LISTS[name].get().length.toLocaleString();
+    document.getElementById(LISTS[name].count).textContent = num(LISTS[name].get().length);
     renderNamedList(name);
   }
 }
@@ -781,7 +809,7 @@ async function copyUsernames(name, btn) {
     try { ok = document.execCommand('copy'); } catch {}
     ta.remove();
   }
-  btn.textContent = ok ? '✓ Copied ' + list.length.toLocaleString() : '✗ Copy failed';
+  btn.textContent = ok ? t('copied', '✓ Copied {n}', { n: num(list.length) }) : t('copy_failed', '✗ Copy failed');
   clearTimeout(btn._reset);
   btn._reset = setTimeout(() => { btn.textContent = label; }, 1800);
   if (ok) track('copy_usernames', { list: name });
@@ -833,7 +861,7 @@ async function readOlderExport(files) {
   return { followers, date };
 }
 
-const formatDay = t => new Date(t).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+const formatDay = time => new Date(time).toLocaleDateString(LOCALE, { year: 'numeric', month: 'short', day: 'numeric' });
 
 function setCompareStatus(text, level) {
   compareStatus.textContent = text;
@@ -844,11 +872,11 @@ async function runCompare(fileList) {
   const files = Array.from(fileList || []);
   if (!files.length || compareRunning) return;
   compareRunning = true;
-  setCompareStatus('Reading…', 'warn');
+  setCompareStatus(t('reading', 'Reading…'), 'warn');
   try {
     const older = await readOlderExport(files);
     if (!older.followers.length) {
-      setCompareStatus('✗ No followers list found. Add an Instagram export ZIP, or its followers_1 file.', 'error');
+      setCompareStatus(t('compare_no_followers', '✗ No followers list found. Add an Instagram export ZIP, or its followers_1 file.'), 'error');
       return;
     }
 
@@ -869,7 +897,7 @@ async function runCompare(fileList) {
     showCompareResults(beforeDate, afterDate);
     track('compare_completed');
   } catch {
-    setCompareStatus('✗ Could not read that file. Try the ZIP Instagram sent you, or unzip it and add followers_1.', 'error');
+    setCompareStatus(t('compare_unreadable', '✗ Could not read that file. Try the ZIP Instagram sent you, or unzip it and add followers_1.'), 'error');
   } finally {
     compareRunning = false;
     compareFile.value = '';
@@ -878,20 +906,20 @@ async function runCompare(fileList) {
 
 function showCompareResults(beforeDate, afterDate) {
   const n = unfollowedList.length, m = newFollowerList.length;
-  const since = beforeDate ? 'Since ' + formatDay(beforeDate) : 'Since your older export';
-  const until = beforeDate && afterDate ? ' (compared with ' + formatDay(afterDate) + ')' : '';
+  const since = beforeDate ? t('since_date', 'Since {date}', { date: formatDay(beforeDate) }) : t('since_older', 'Since your older export');
+  const until = beforeDate && afterDate ? t('compared_with', ' (compared with {date})', { date: formatDay(afterDate) }) : '';
   document.getElementById('compareSummary').textContent = since + until;
-  document.getElementById('statUnfollowed').textContent = n.toLocaleString();
-  document.getElementById('statNewFollowers').textContent = m.toLocaleString();
-  document.getElementById('countUnfollowed').textContent = n.toLocaleString();
+  document.getElementById('statUnfollowed').textContent = num(n);
+  document.getElementById('statNewFollowers').textContent = num(m);
+  document.getElementById('countUnfollowed').textContent = num(n);
 
-  const card = (u, i, avatarClass) => userCardHTML(u, i, { cardClass: ' compare-row', avatarClass, metaLabel: 'Followed you' });
+  const card = (u, i, avatarClass) => userCardHTML(u, i, { cardClass: ' compare-row', avatarClass, metaLabel: t('meta_followed_you', 'Followed you') });
   document.getElementById('listUnfollowed').innerHTML = n
     ? unfollowedList.map((u, i) => card(u, i, ' orange')).join('')
-    : '<div class="empty-state"><div class="big">🎉</div>Nobody unfollowed you in that time.</div>';
+    : '<div class="empty-state"><div class="big">🎉</div>' + esc(t('empty_unfollowed', 'Nobody unfollowed you in that time.')) + '</div>';
   document.getElementById('listNewFollowers').innerHTML = m
     ? newFollowerList.map((u, i) => card(u, i, ' green')).join('')
-    : '<div class="empty-state">No new followers in that time.</div>';
+    : '<div class="empty-state">' + esc(t('empty_new_followers', 'No new followers in that time.')) + '</div>';
 
   document.getElementById('compareStart').hidden = true;
   document.getElementById('compareResults').hidden = false;
@@ -917,8 +945,8 @@ compareZone.addEventListener('drop', e => {
   runCompare(e.dataTransfer.files);
 });
 document.getElementById('compareAgain').addEventListener('click', resetCompare);
-document.getElementById('exportUnfollowed').addEventListener('click', () => { exportCSV(unfollowedList, 'unfollowed_you.csv'); track('csv_export', { list: 'unfollowed' }); });
-document.getElementById('exportNewFollowers').addEventListener('click', () => { exportCSV(newFollowerList, 'new_followers.csv'); track('csv_export', { list: 'newfollowers' }); });
+document.getElementById('exportUnfollowed').addEventListener('click', () => { exportCSV(unfollowedList, t('csv_unfollowed', 'unfollowed_you.csv')); track('csv_export', { list: 'unfollowed' }); });
+document.getElementById('exportNewFollowers').addEventListener('click', () => { exportCSV(newFollowerList, t('csv_new_followers', 'new_followers.csv')); track('csv_export', { list: 'newfollowers' }); });
 
 // Usernames and links are validated, so only the free-text date needs care:
 // quote it, and stop a spreadsheet from running it as a formula.
@@ -937,9 +965,9 @@ function exportCSV(list, filename) {
   a.click();
 }
 
-document.getElementById('exportGhosts').addEventListener('click',  () => { exportCSV(ghostList,   'not_following_back.csv'); track('csv_export', { list: 'ghosts' }); });
-document.getElementById('exportReverse').addEventListener('click', () => { exportCSV(reverseList, 'not_followed_back.csv'); track('csv_export', { list: 'reverse' }); });
-document.getElementById('exportMutuals').addEventListener('click', () => { exportCSV(mutualList,  'mutuals.csv');           track('csv_export', { list: 'mutuals' }); });
+document.getElementById('exportGhosts').addEventListener('click',  () => { exportCSV(ghostList,   t('csv_ghosts', 'not_following_back.csv')); track('csv_export', { list: 'ghosts' }); });
+document.getElementById('exportReverse').addEventListener('click', () => { exportCSV(reverseList, t('csv_reverse', 'not_followed_back.csv')); track('csv_export', { list: 'reverse' }); });
+document.getElementById('exportMutuals').addEventListener('click', () => { exportCSV(mutualList,  t('csv_mutuals', 'mutuals.csv'));           track('csv_export', { list: 'mutuals' }); });
 
 document.getElementById('bannerDismiss').addEventListener('click', () => {
   document.getElementById('coffeeBanner').classList.remove('visible');
@@ -955,11 +983,11 @@ document.addEventListener('click', e => {
 });
 
 // Always share the home page, not whatever #section the visitor is on.
-const SHARE_URL = 'https://followeranalyzer.io/';
+const SHARE_URL = t('share_url', 'https://followeranalyzer.io/');
 
 document.querySelectorAll('[data-share]').forEach(btn => {
   btn.addEventListener('click', () => {
-    const text = 'I just found out who doesn\'t follow me back on Instagram using Follower Analyzer — runs entirely in your browser, no login needed.';
+    const text = t('share_text', 'I just found out who doesn’t follow me back on Instagram using Follower Analyzer — runs entirely in your browser, no login needed.');
     if (navigator.share) {
       track('share_click', { method: 'native', placement: btn.dataset.share });
       navigator.share({ title: 'Follower Analyzer', text, url: SHARE_URL }).catch(() => {});
@@ -996,20 +1024,19 @@ function updateInactiveEstimate() {
 
   const appCount = Number(raw);
   if (!Number.isInteger(appCount) || appCount < 0) {
-    setInactiveResult('Enter the number shown under Following on your Instagram profile.', 'warn');
+    setInactiveResult(t('inactive_invalid', 'Enter the number shown under Following on your Instagram profile.'), 'warn');
     return;
   }
 
   const gap = exportCount - appCount;
-  const fmt = n => n.toLocaleString();
   if (gap > 0 && gap <= ghostList.length) {
-    setInactiveResult('About ' + fmt(gap) + ' of the ' + fmt(ghostList.length) + ' accounts on this list are probably inactive. Instagram’s export still lists them, but your profile doesn’t count them.', 'ok');
+    setInactiveResult(t('inactive_some', 'About {gap} of the {total} accounts on this list are probably inactive. Instagram’s export still lists them, but your profile doesn’t count them.', { gap: num(gap), total: num(ghostList.length) }), 'ok');
   } else if (gap > 0) {
-    setInactiveResult('Your export lists ' + fmt(gap) + ' more accounts than Instagram shows, more than this whole list. You’ve probably unfollowed people since you exported.', 'warn');
+    setInactiveResult(t('inactive_too_many', 'Your export lists {gap} more accounts than Instagram shows, more than this whole list. You’ve probably unfollowed people since you exported.', { gap: num(gap) }), 'warn');
   } else if (gap === 0) {
-    setInactiveResult('Your export matches Instagram exactly, so the accounts on this list are probably all active.', 'ok');
+    setInactiveResult(t('inactive_match', 'Your export matches Instagram exactly, so the accounts on this list are probably all active.'), 'ok');
   } else {
-    setInactiveResult('Instagram shows ' + fmt(-gap) + ' more than your export. You’ve probably followed people since you exported, or the export’s date range wasn’t All time.', 'warn');
+    setInactiveResult(t('inactive_fewer', 'Instagram shows {gap} more than your export. You’ve probably followed people since you exported, or the export’s date range wasn’t All time.', { gap: num(-gap) }), 'warn');
   }
 
   if (!inactiveTracked) { inactiveTracked = true; track('inactive_estimate'); }
@@ -1020,7 +1047,7 @@ function resetInactiveEstimate() {
   appFollowingInput.value = '';
   setInactiveResult('');
   inactiveTracked = false;
-  document.getElementById('exportFollowingCount').textContent = totals.following != null ? totals.following.toLocaleString() : '';
+  document.getElementById('exportFollowingCount').textContent = totals.following != null ? num(totals.following) : '';
   // The estimate needs the export's Following count and at least one account
   // on the list.
   document.getElementById('inactiveEstimate').hidden = totals.following == null || !ghostList.length;

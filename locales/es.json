@@ -1,0 +1,454 @@
+{
+  "lang": "es",
+  "htmlLang": "es",
+  "path": "/es/",
+  "ogLocale": "es_ES",
+  "_comment": "Translations of index.html and of the messages in app.js. After editing either, run: node tools/build-locales.mjs",
+  "keep": [
+    "Follower Analyzer",
+    "EN",
+    "ES",
+    "PT",
+    "English",
+    "Español",
+    "Português",
+    "JSON",
+    "HTML",
+    "followers_1",
+    "followers_2",
+    "following",
+    "connections/followers_and_following/"
+  ],
+  "raw": [
+    [
+      "<a class=\"brand\" href=\"/\" aria-label=\"Follower Analyzer home\">",
+      "<a class=\"brand\" href=\"/es/\" aria-label=\"Follower Analyzer home\">"
+    ],
+    [
+      "<a class=\"lang-link\" href=\"/\" hreflang=\"en\" lang=\"en\" title=\"English\" aria-current=\"page\">EN</a>",
+      "<a class=\"lang-link\" href=\"/\" hreflang=\"en\" lang=\"en\" title=\"English\">EN</a>"
+    ],
+    [
+      "<a class=\"lang-link\" href=\"/es/\" hreflang=\"es\" lang=\"es\" title=\"Español\">ES</a>",
+      "<a class=\"lang-link\" href=\"/es/\" hreflang=\"es\" lang=\"es\" title=\"Español\" aria-current=\"page\">ES</a>"
+    ],
+    [
+      "    <ul class=\"guide-cards\">\n      <li class=\"guide-card\">\n        <a class=\"guide-main\" href=\"/guides/instagram-unfollow-notifications/\">Does Instagram notify someone when you unfollow them?</a>\n        <svg class=\"icon arrow\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>\n        <a class=\"guide-lang\" href=\"/es/guias/notificaciones-dejar-de-seguir-instagram/\" hreflang=\"es\" lang=\"es\">Español</a>\n        <a class=\"guide-lang\" href=\"/pt/guias/notificacoes-deixar-de-seguir-instagram/\" hreflang=\"pt\" lang=\"pt-BR\">Português</a>\n      </li>\n      <li class=\"guide-card\">\n        <a class=\"guide-main\" href=\"/guides/see-who-unfollowed-you-on-instagram/\">How to see who unfollowed you on Instagram</a>\n        <svg class=\"icon arrow\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>\n        <a class=\"guide-lang\" href=\"/es/guias/ver-quien-te-dejo-de-seguir-instagram/\" hreflang=\"es\" lang=\"es\">Español</a>\n        <a class=\"guide-lang\" href=\"/pt/guias/ver-quem-deixou-de-seguir-instagram/\" hreflang=\"pt\" lang=\"pt-BR\">Português</a>\n      </li>\n    </ul>",
+      "    <ul class=\"guide-cards\">\n      <li class=\"guide-card\">\n        <a class=\"guide-main\" href=\"/es/guias/notificaciones-dejar-de-seguir-instagram/\">¿Instagram avisa cuando dejas de seguir a alguien?</a>\n        <svg class=\"icon arrow\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>\n        <a class=\"guide-lang\" href=\"/guides/instagram-unfollow-notifications/\" hreflang=\"en\" lang=\"en\">English</a>\n        <a class=\"guide-lang\" href=\"/pt/guias/notificacoes-deixar-de-seguir-instagram/\" hreflang=\"pt\" lang=\"pt-BR\">Português</a>\n      </li>\n      <li class=\"guide-card\">\n        <a class=\"guide-main\" href=\"/es/guias/ver-quien-te-dejo-de-seguir-instagram/\">Cómo ver quién te dejó de seguir en Instagram</a>\n        <svg class=\"icon arrow\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>\n        <a class=\"guide-lang\" href=\"/guides/see-who-unfollowed-you-on-instagram/\" hreflang=\"en\" lang=\"en\">English</a>\n        <a class=\"guide-lang\" href=\"/pt/guias/ver-quem-deixou-de-seguir-instagram/\" hreflang=\"pt\" lang=\"pt-BR\">Português</a>\n      </li>\n    </ul>"
+    ]
+  ],
+  "text": {
+    "Follower Analyzer for Instagram – See Who Doesn't Follow You Back": "Follower Analyzer para Instagram – Mira quién no te sigue de vuelta",
+    "How it works": "Cómo funciona",
+    "Guides": "Guías",
+    "FAQ": "Preguntas",
+    "Restore last analysis?": "¿Restaurar el último análisis?",
+    "Restore": "Restaurar",
+    "Dismiss &amp; clear": "Descartar y borrar",
+    "Follower Analyzer for Instagram": "Follower Analyzer para Instagram",
+    "See who doesn't": "Mira quién no",
+    "follow you back": "te sigue de vuelta",
+    "Add the data export Instagram gives you and see who doesn't follow you back, who you don't follow back, and your mutuals in seconds. Add an older export too, and see who unfollowed you.": "Añade la exportación de datos que te da Instagram y mira en segundos quién no te sigue de vuelta, a quién no sigues de vuelta y tus seguidores mutuos. Añade también una exportación anterior y verás quién te dejó de seguir.",
+    "Your files stay on your device.": "Tus archivos se quedan en tu dispositivo.",
+    "They're read in your browser and never uploaded.": "Se leen en tu navegador y nunca se suben.",
+    "What does leave the page?": "¿Qué sale de la página?",
+    "No login, no password.": "Sin iniciar sesión ni contraseña.",
+    "Nothing touches your Instagram account.": "Nada toca tu cuenta de Instagram.",
+    "Free and unlimited.": "Gratis e ilimitado.",
+    "No ads, no sign-up, check as often as you like.": "Sin anuncios ni registro; revisa cuantas veces quieras.",
+    "If it helps, consider": "Si te sirve, puedes",
+    "buying me a coffee": "invitarme un café",
+    "Add your Instagram export": "Añade tu exportación de Instagram",
+    "Don't have it yet?": "¿Aún no la tienes?",
+    "Add your ZIP here": "Añade tu ZIP aquí",
+    "The .zip from Instagram, or the followers and following files inside it (JSON or HTML).": "El .zip de Instagram, o los archivos de seguidores y seguidos que contiene (JSON o HTML).",
+    "Clear files and start over": "Borrar archivos y empezar de nuevo",
+    "Analyze my followers": "Analizar mis seguidores",
+    "Analyzed on your device. Nothing is uploaded.": "Se analiza en tu dispositivo. No se sube nada.",
+    "No login": "Sin iniciar sesión",
+    "Free and unlimited": "Gratis e ilimitado",
+    "Buy me a coffee ☕": "Invítame un café ☕",
+    "Glad this was useful!": "¡Qué bueno que te sirvió!",
+    "Hi, I'm Dario. I made Follower Analyzer and keep it free, ad-free, and private: it never asks for your password and never uploads your files. If it saved you some scrolling, a coffee helps keep it running.": "Hola, soy Dario. Hice Follower Analyzer y lo mantengo gratis, sin anuncios y privado: nunca te pide tu contraseña y nunca sube tus archivos. Si te ahorró tiempo, un café ayuda a mantenerlo en marcha.",
+    "Buy me a coffee": "Invítame un café",
+    "↗ Share with a friend": "↗ Compartir con un amigo",
+    "don't follow you back": "no te siguen de vuelta",
+    "People you follow who aren't in your followers.": "Personas que sigues y que no están entre tus seguidores.",
+    "You don't follow back": "No sigues de vuelta",
+    "Mutuals": "Mutuos",
+    "You follow": "Sigues",
+    "Your followers": "Tus seguidores",
+    "Remember this analysis on this device.": "Recordar este análisis en este dispositivo.",
+    "Off by default. It is saved only in this browser, so leave it off on a shared computer.": "Desactivado por defecto. Solo se guarda en este navegador, así que déjalo desactivado en una computadora compartida.",
+    "Not following you back": "No te siguen de vuelta",
+    "Unfollowed you": "Te dejaron de seguir",
+    "New": "Nuevo",
+    "People you follow who don't follow back": "Personas que sigues y que no te siguen de vuelta",
+    "Newest first": "Más recientes primero",
+    "Oldest first": "Más antiguos primero",
+    "Username A–Z": "Usuario A–Z",
+    "Username Z–A": "Usuario Z–A",
+    "Many of these may be inactive accounts": "Muchas de estas pueden ser cuentas inactivas",
+    "Instagram's export still lists accounts that were deactivated or deleted, and they can't follow you back. Tap": "La exportación de Instagram aún incluye cuentas desactivadas o eliminadas, y esas no pueden seguirte de vuelta. Toca",
+    "View Profile": "Ver perfil",
+    ": if Instagram says \"Sorry, this page isn't available\", the account is gone, or it has blocked you.": ": si Instagram dice \"Lo sentimos, esta página no está disponible\", la cuenta ya no existe o te bloqueó.",
+    "Your export lists": "Tu exportación incluye",
+    "accounts you follow. What does your Instagram profile show under": "cuentas que sigues. ¿Qué número muestra tu perfil de Instagram en",
+    "Following": "Seguidos",
+    "⬇ Export as CSV": "⬇ Exportar CSV",
+    "⧉ Copy usernames": "⧉ Copiar usuarios",
+    "People following you that you don't follow back": "Personas que te siguen y que no sigues de vuelta",
+    "People you follow who also follow you back": "Personas que sigues y que también te siguen",
+    "See who unfollowed you": "Mira quién te dejó de seguir",
+    "Add an Instagram export you downloaded before this one. Its followers are compared with today's to show who left and who's new. It's read on your device, just like this one.": "Añade una exportación de Instagram que hayas descargado antes que esta. Sus seguidores se comparan con los de hoy para mostrar quién se fue y quién es nuevo. Se lee en tu dispositivo, igual que esta.",
+    "Add your older ZIP here": "Añade aquí tu ZIP anterior",
+    "An export from a few weeks or months ago. Only its followers list is used.": "Una exportación de hace algunas semanas o meses. Solo se usa su lista de seguidores.",
+    "No older export yet?": "¿Aún no tienes una exportación anterior?",
+    "Keep the ZIP you just used. Next time, add it here to see exactly who unfollowed you since today.": "Guarda el ZIP que acabas de usar. La próxima vez, añádelo aquí para ver exactamente quién te dejó de seguir desde hoy.",
+    "Who unfollowed you": "Quién te dejó de seguir",
+    "Compare with a different export": "Comparar con otra exportación",
+    "New followers": "Nuevos seguidores",
+    "Accounts that were deactivated or deleted show up here too. Open a profile to check.": "Las cuentas desactivadas o eliminadas también aparecen aquí. Abre un perfil para comprobarlo.",
+    "Found what you were looking for?": "¿Encontraste lo que buscabas?",
+    "Follower Analyzer is free and ad-free, kept running by coffees from people it helped.": "Follower Analyzer es gratis y sin anuncios, y se mantiene gracias a los cafés de las personas a las que ayudó.",
+    "↗ Share": "↗ Compartir",
+    "Three steps, about five minutes": "Tres pasos, unos cinco minutos",
+    "Request your export": "Pide tu exportación",
+    "In Instagram's Accounts Center, export only": "En el Centro de cuentas de Instagram, exporta solo",
+    "Followers and following": "Seguidores y seguidos",
+    "Set date range to All time": "Intervalo de fechas: Desde siempre",
+    "Add the ZIP here": "Añade el ZIP aquí",
+    "Instagram emails you when it's ready. Add the ZIP as-is; there's nothing to unzip.": "Instagram te envía un correo cuando está lista. Añade el ZIP tal cual; no hay que descomprimir nada.",
+    "See your lists": "Mira tus listas",
+    "Who doesn't follow you back, who you don't follow back, and mutuals. Sort, search and export them.": "Quién no te sigue de vuelta, a quién no sigues de vuelta y tus mutuos. Ordénalas, búscalas y expórtalas.",
+    "Step-by-step: export your data from Instagram": "Paso a paso: exporta tus datos de Instagram",
+    "Open Instagram and tap the": "Abre Instagram y toca el",
+    "menu": "menú",
+    "(☰) in the top right": "(☰) arriba a la derecha",
+    "Tap": "Toca",
+    "Accounts Center": "Centro de cuentas",
+    "Your information and permissions": "Tu información y permisos",
+    "Export your information": "Exportar tu información",
+    ", then": ", luego",
+    "Create export": "Crear exportación",
+    "Select your": "Selecciona tu",
+    "profile": "perfil",
+    "and choose": "y elige",
+    "Export to device": "Exportar al dispositivo",
+    "Customize export": "Personalizar exportación",
+    "and set three things:": "y configura tres cosas:",
+    "Information:": "Información:",
+    "tap \"Customize information\", clear all, then select": "toca \"Personalizar información\", desmarca todo y luego selecciona",
+    "Connections &gt; Followers and following": "Conexiones &gt; Seguidores y seguidos",
+    "only": "únicamente",
+    "Date range:": "Intervalo de fechas:",
+    "set to": "elige",
+    "All time": "Desde siempre",
+    ". This is critical, or your counts will be incomplete": ". Es clave, o tus números estarán incompletos",
+    "Format:": "Formato:",
+    "choose": "elige",
+    "or": "o",
+    ". Both work": ". Ambos funcionan",
+    "Start export": "Iniciar exportación",
+    "and wait for Instagram to process it (usually a few minutes, sometimes longer)": "y espera a que Instagram la procese (normalmente unos minutos, a veces más)",
+    "Download": "Descarga",
+    "the ZIP when it's ready and": "el ZIP cuando esté listo y",
+    "add it above": "añádelo arriba",
+    ". You can also unzip it and add just the followers and following files": ". También puedes descomprimirlo y añadir solo los archivos de seguidores y seguidos",
+    "What we look for:": "Qué buscamos:",
+    "files under": "archivos dentro de",
+    "in the ZIP (nested folders are fine). We load every": "en el ZIP (no importan las carpetas intermedias). Cargamos todos los archivos",
+    ", … and": ", … y",
+    "file, in JSON or HTML. Files added on their own are matched by name.": "(en JSON o HTML). Los archivos que añadas por separado se reconocen por su nombre.",
+    "About": "Acerca de",
+    "What is Follower Analyzer?": "¿Qué es Follower Analyzer?",
+    "Follower Analyzer is a free follower analyzer for Instagram. It compares your followers and following lists from Instagram's own data export, in JSON or HTML, and shows who doesn't follow you back, who you don't follow back and your mutuals. Add an older export too and it shows who unfollowed you.": "Follower Analyzer es un analizador de seguidores gratuito para Instagram. Compara tus listas de seguidores y seguidos de la propia exportación de datos de Instagram, en JSON o HTML, y te muestra quién no te sigue de vuelta, a quién no sigues de vuelta y tus mutuos. Si añades también una exportación anterior, te muestra quién te dejó de seguir.",
+    "It works as an Instagram followers and following checker without a login, a password or an app to install. Your export is read in your browser and never leaves your device, and you can check as often as you like.": "Funciona como un verificador de seguidores y seguidos de Instagram sin iniciar sesión, sin contraseña y sin instalar ninguna app. Tu exportación se lee en tu navegador y nunca sale de tu dispositivo, y puedes revisar cuantas veces quieras.",
+    "Frequently asked questions": "Preguntas frecuentes",
+    "How do I see who doesn't follow me back on Instagram?": "¿Cómo veo quién no me sigue de vuelta en Instagram?",
+    "Export your followers and following data from Instagram (Accounts Center, then Your information and permissions, then Export your information) with the date range set to": "Exporta tus datos de seguidores y seguidos desde Instagram (Centro de cuentas, luego Tu información y permisos, luego Exportar tu información) con el intervalo de fechas en",
+    ". Add the ZIP, or the followers and following files, on this page. You'll get three lists: people who don't follow you back, people you don't follow back, and mutuals.": ". Añade el ZIP, o los archivos de seguidores y seguidos, en esta página. Obtendrás tres listas: quién no te sigue de vuelta, a quién no sigues de vuelta y tus mutuos.",
+    "Can I see who unfollowed me on Instagram?": "¿Puedo ver quién me dejó de seguir en Instagram?",
+    "Yes, by comparing two exports. Analyze today's export, then open the": "Sí, comparando dos exportaciones. Analiza la exportación de hoy, abre la pestaña",
+    "tab and add one you downloaded earlier: you'll see who unfollowed you and who started following you in between. Instagram doesn't keep that list itself, so if you don't have an older export yet, keep today's for next time.": "y añade una que hayas descargado antes: verás quién te dejó de seguir y quién empezó a seguirte entre una y otra. Instagram no guarda esa lista, así que si aún no tienes una exportación anterior, guarda la de hoy para la próxima vez.",
+    "Does Instagram notify anyone when I check?": "¿Instagram le avisa a alguien cuando reviso?",
+    "No. You're only downloading a copy of your own data. Follower Analyzer never logs in to your account and never contacts the people on your lists.": "No. Solo descargas una copia de tus propios datos. Follower Analyzer nunca inicia sesión en tu cuenta ni contacta a las personas de tus listas.",
+    "Is it safe? Do I need to give my password?": "¿Es seguro? ¿Tengo que dar mi contraseña?",
+    "You never enter your Instagram password here. Your files are read and compared in your browser and are never uploaded to a server.": "Nunca escribes tu contraseña de Instagram aquí. Tus archivos se leen y comparan en tu navegador y nunca se suben a un servidor.",
+    "Can using this get my Instagram account banned?": "¿Usar esto puede hacer que bloqueen mi cuenta de Instagram?",
+    "No. Follower Analyzer never logs in to Instagram or acts on your account; it only reads the data export Instagram itself gives you. Accounts get flagged by apps that ask for your password or unfollow people automatically, and this does neither.": "No. Follower Analyzer nunca inicia sesión en Instagram ni hace nada en tu cuenta; solo lee la exportación de datos que el propio Instagram te da. Las cuentas se marcan por apps que piden tu contraseña o dejan de seguir gente automáticamente, y esto no hace ninguna de las dos cosas.",
+    "What information leaves my browser?": "¿Qué información sale de mi navegador?",
+    "Nothing from your export. The files, and the lists built from them, are never uploaded or sent anywhere. The only thing on this page that uses the network is Google Analytics, which counts visits and which steps and buttons get used, such as finishing an analysis, exporting a list or clicking Buy me a coffee. It sees the usual visit details (browser, device, rough location) and nothing from your export: no usernames, no file names and no list sizes. Nothing is saved in your browser either, unless you tick": "Nada de tu exportación. Los archivos, y las listas que se crean con ellos, nunca se suben ni se envían a ningún lado. Lo único de esta página que usa la red es Google Analytics, que cuenta las visitas y qué pasos y botones se usan, como terminar un análisis, exportar una lista o hacer clic en Invítame un café. Ve los datos habituales de una visita (navegador, dispositivo, ubicación aproximada) y nada de tu exportación: ni usuarios, ni nombres de archivo, ni tamaños de listas. Tampoco se guarda nada en tu navegador, a menos que marques",
+    "Remember this analysis": "Recordar este análisis",
+    "Why don't my numbers match the Instagram app?": "¿Por qué mis números no coinciden con la app de Instagram?",
+    "Usually because of inactive accounts. Instagram's export still lists accounts that were deactivated or deleted, but your profile doesn't count them, so the export's \"You follow\" number is often higher than the app's. On the Not Following You Back tab, enter the Following number from your profile to see roughly how many are inactive. If the export is missing people instead, its date range probably wasn't set to All time.": "Normalmente por las cuentas inactivas. La exportación de Instagram aún incluye cuentas desactivadas o eliminadas, pero tu perfil no las cuenta, así que el número de \"Sigues\" de la exportación suele ser mayor que el de la app. En la pestaña No te siguen de vuelta, escribe el número de Seguidos de tu perfil para ver aproximadamente cuántas están inactivas. Si en cambio a la exportación le faltan personas, probablemente su intervalo de fechas no estaba en Desde siempre.",
+    "Should I export as JSON or HTML?": "¿Exporto en JSON o en HTML?",
+    "Either works. Follower Analyzer reads both formats, and files are sorted automatically by name.": "Cualquiera sirve. Follower Analyzer lee ambos formatos y reconoce los archivos automáticamente por su nombre.",
+    "Does it work for business and creator accounts?": "¿Funciona con cuentas de empresa y de creador?",
+    "Yes. Business and creator accounts export followers and following from Accounts Center the same way, and the files work exactly like a personal account's.": "Sí. Las cuentas de empresa y de creador exportan seguidores y seguidos desde el Centro de cuentas de la misma forma, y los archivos funcionan igual que los de una cuenta personal.",
+    "Is Follower Analyzer free?": "¿Follower Analyzer es gratis?",
+    "Yes, free and unlimited. Check as often as you like, with no account, no app to install, no payment and no limit on how many times you run it. If it helped you, you can": "Sí, gratis e ilimitado. Revisa cuantas veces quieras, sin cuenta, sin instalar ninguna app, sin pagar y sin límite de usos. Si te ayudó, puedes",
+    "buy me a coffee": "invitarme un café",
+    ", but you never have to.": ", pero nunca es obligatorio.",
+    "More about followers and unfollows": "Más sobre seguidores y unfollows",
+    "Follower Analyzer is a free, private tool. Your export is analyzed in your browser and never uploaded. Not affiliated with or endorsed by Instagram or Meta.": "Follower Analyzer es una herramienta gratuita y privada. Tu exportación se analiza en tu navegador y nunca se sube. No está afiliada a Instagram ni a Meta, ni cuenta con su respaldo.",
+    "Privacy": "Privacidad"
+  },
+  "attrs": {
+    "Free, unlimited Instagram follower analyzer. See who unfollowed you and find who you follow that does not follow you back, fans you do not follow, and mutuals. Runs in your browser. Your export files are never uploaded.": "Analizador de seguidores de Instagram gratis e ilimitado. Mira quién te dejó de seguir y descubre quién no te sigue de vuelta, a quién no sigues tú y tus seguidores mutuos. Funciona en tu navegador. Tus archivos nunca se suben.",
+    "Follower Analyzer for Instagram – See Who Doesn't Follow You Back": "Follower Analyzer para Instagram – Mira quién no te sigue de vuelta",
+    "Find who does not follow you back on Instagram. Add your Instagram data export (ZIP, JSON, or HTML); everything runs locally in your browser.": "Descubre quién no te sigue de vuelta en Instagram. Añade tu exportación de datos de Instagram (ZIP, JSON o HTML); todo funciona localmente en tu navegador.",
+    "Follower Analyzer: see who doesn't follow you back on Instagram": "Follower Analyzer: mira quién no te sigue de vuelta en Instagram",
+    "Find who does not follow you back on Instagram. Free and unlimited, private, runs entirely in your browser.": "Descubre quién no te sigue de vuelta en Instagram. Gratis e ilimitado, privado y funciona por completo en tu navegador.",
+    "Follower Analyzer home": "Inicio de Follower Analyzer",
+    "Page": "Página",
+    "Language": "Idioma",
+    "Choose your Instagram export ZIP or files": "Elige el ZIP o los archivos de tu exportación de Instagram",
+    "Support Follower Analyzer": "Apoya a Follower Analyzer",
+    "Dismiss": "Cerrar",
+    "Sort this list": "Ordenar esta lista",
+    "Search usernames": "Buscar usuarios",
+    "Search usernames you follow who don&#39;t follow back": "Buscar entre las cuentas que sigues y no te siguen de vuelta",
+    "Following count": "Número de seguidos",
+    "Search followers you don&#39;t follow back": "Buscar entre los seguidores que no sigues de vuelta",
+    "Search mutuals": "Buscar mutuos",
+    "Choose an older Instagram export": "Elige una exportación anterior de Instagram",
+    "Footer": "Pie de página",
+    "Buy me a coffee": "Invítame un café"
+  },
+  "jsonld": {
+    "Free Instagram follower analyzer. Shows who you follow that doesn't follow you back, who follows you that you don't follow back, and mutuals, from your Instagram data export. Runs in your browser.": "Analizador de seguidores de Instagram gratuito. Muestra quién no te sigue de vuelta, a quién no sigues de vuelta y tus mutuos, a partir de tu exportación de datos de Instagram. Funciona en tu navegador.",
+    "Any": "Cualquiera",
+    "Requires JavaScript": "Requiere JavaScript",
+    "How do I see who doesn't follow me back on Instagram?": "¿Cómo veo quién no me sigue de vuelta en Instagram?",
+    "Export your followers and following data from Instagram with the date range set to All time, then add the ZIP or the files on Follower Analyzer. You get lists of who doesn't follow you back, who you don't follow back, and mutuals.": "Exporta tus datos de seguidores y seguidos desde Instagram con el intervalo de fechas en Desde siempre y añade el ZIP o los archivos en Follower Analyzer. Obtendrás listas de quién no te sigue de vuelta, a quién no sigues de vuelta y tus mutuos.",
+    "Can I see who unfollowed me on Instagram?": "¿Puedo ver quién me dejó de seguir en Instagram?",
+    "Yes, by comparing two exports. Analyze today's export, then open the Unfollowed you tab and add one you downloaded earlier to see who unfollowed you and who started following you in between.": "Sí, comparando dos exportaciones. Analiza la exportación de hoy, abre la pestaña Te dejaron de seguir y añade una que hayas descargado antes para ver quién te dejó de seguir y quién empezó a seguirte entre una y otra.",
+    "Does Instagram notify anyone when I check?": "¿Instagram le avisa a alguien cuando reviso?",
+    "No. You only download a copy of your own data. Follower Analyzer never logs in to your account or contacts anyone.": "No. Solo descargas una copia de tus propios datos. Follower Analyzer nunca inicia sesión en tu cuenta ni contacta a nadie.",
+    "Is it safe? Do I need to give my password?": "¿Es seguro? ¿Tengo que dar mi contraseña?",
+    "You never enter your Instagram password. Your files are read and compared in your browser and are never uploaded to a server.": "Nunca escribes tu contraseña de Instagram. Tus archivos se leen y comparan en tu navegador y nunca se suben a un servidor.",
+    "Can using this get my Instagram account banned?": "¿Usar esto puede hacer que bloqueen mi cuenta de Instagram?",
+    "No. Follower Analyzer never logs in to Instagram or acts on your account; it only reads the data export Instagram gives you. Accounts get flagged by apps that ask for your password or unfollow people automatically, and this does neither.": "No. Follower Analyzer nunca inicia sesión en Instagram ni hace nada en tu cuenta; solo lee la exportación de datos que te da Instagram. Las cuentas se marcan por apps que piden tu contraseña o dejan de seguir gente automáticamente, y esto no hace ninguna de las dos cosas.",
+    "What information leaves my browser?": "¿Qué información sale de mi navegador?",
+    "Nothing from your export. The files and the lists built from them are never uploaded or sent anywhere. The only thing that uses the network is Google Analytics, which counts visits and which buttons get used and sees nothing from your export. Nothing is saved in your browser unless you tick Remember this analysis.": "Nada de tu exportación. Los archivos y las listas que se crean con ellos nunca se suben ni se envían a ningún lado. Lo único que usa la red es Google Analytics, que cuenta las visitas y qué botones se usan, y no ve nada de tu exportación. No se guarda nada en tu navegador a menos que marques Recordar este análisis.",
+    "Why don't my numbers match the Instagram app?": "¿Por qué mis números no coinciden con la app de Instagram?",
+    "Usually because of inactive accounts. Instagram's export still lists accounts that were deactivated or deleted, but your profile doesn't count them, so the export's following number is often higher. If the export is missing people instead, its date range probably wasn't set to All time.": "Normalmente por las cuentas inactivas. La exportación de Instagram aún incluye cuentas desactivadas o eliminadas, pero tu perfil no las cuenta, así que el número de seguidos de la exportación suele ser mayor. Si en cambio a la exportación le faltan personas, probablemente su intervalo de fechas no estaba en Desde siempre.",
+    "Should I export as JSON or HTML?": "¿Exporto en JSON o en HTML?",
+    "Either works. Follower Analyzer reads both.": "Cualquiera sirve. Follower Analyzer lee ambos.",
+    "Does it work for business and creator accounts?": "¿Funciona con cuentas de empresa y de creador?",
+    "Yes. Business and creator accounts export followers and following from Accounts Center the same way, and the files work like a personal account's.": "Sí. Las cuentas de empresa y de creador exportan seguidores y seguidos desde el Centro de cuentas de la misma forma, y los archivos funcionan igual que los de una cuenta personal.",
+    "Is Follower Analyzer free?": "¿Follower Analyzer es gratis?",
+    "Yes, free and unlimited. No account, no app, no payment and no limit on how many times you check.": "Sí, gratis e ilimitado. Sin cuenta, sin app, sin pagar y sin límite de veces."
+  },
+  "js": {
+    "remember_on": {
+      "en": "Saved in this browser only. Untick to delete the saved copy.",
+      "es": "Guardado solo en este navegador. Desmárcalo para borrar la copia guardada."
+    },
+    "remember_failed": {
+      "en": "This browser would not save it (storage is full or blocked).",
+      "es": "Este navegador no pudo guardarlo (el almacenamiento está lleno o bloqueado)."
+    },
+    "followers_loaded": {
+      "en": "✓ {n} followers loaded",
+      "es": "✓ {n} seguidores cargados"
+    },
+    "following_loaded": {
+      "en": "✓ {n} following loaded",
+      "es": "✓ {n} seguidos cargados"
+    },
+    "ready": {
+      "en": "Ready to analyze",
+      "es": "Listo para analizar"
+    },
+    "need_followers": {
+      "en": "Still need followers file(s)",
+      "es": "Falta el archivo de seguidores"
+    },
+    "need_following": {
+      "en": "Still need following file(s)",
+      "es": "Falta el archivo de seguidos"
+    },
+    "zip_lib_failed": {
+      "en": "✗ ZIP support did not load. Unzip the export and add the followers and following files instead.",
+      "es": "✗ No se pudo cargar el lector de ZIP. Descomprime la exportación y añade los archivos de seguidores y seguidos."
+    },
+    "zip_empty": {
+      "en": "✗ No followers or following lists found in {file}. Export “Followers and following” from Instagram, then add that ZIP.",
+      "es": "✗ No se encontraron listas de seguidores ni seguidos en {file}. Exporta “Seguidores y seguidos” desde Instagram y añade ese ZIP."
+    },
+    "n_followers_files": {
+      "en": "{n} followers file(s)",
+      "es": "{n} archivo(s) de seguidores"
+    },
+    "n_following_files": {
+      "en": "{n} following file(s)",
+      "es": "{n} archivo(s) de seguidos"
+    },
+    "zip_read": {
+      "en": "✓ Read {parts} from {file}",
+      "es": "✓ Se leyeron {parts} de {file}"
+    },
+    "and": {
+      "en": " and ",
+      "es": " y "
+    },
+    "zip_unreadable": {
+      "en": "✗ Could not read {file}. Try unzipping it and adding the files inside.",
+      "es": "✗ No se pudo leer {file}. Prueba a descomprimirlo y añadir los archivos que contiene."
+    },
+    "file_empty": {
+      "en": "✗ No accounts found in {file}. Is it the right file?",
+      "es": "✗ No se encontraron cuentas en {file}. ¿Es el archivo correcto?"
+    },
+    "file_unreadable": {
+      "en": "✗ Could not read {file}.",
+      "es": "✗ No se pudo leer {file}."
+    },
+    "and_n_more": {
+      "en": " and {n} more",
+      "es": " y {n} más"
+    },
+    "files_ignored": {
+      "en": "Ignored {n} file(s) that are not followers or following lists: {files}.",
+      "es": "Se ignoraron {n} archivo(s) que no son listas de seguidores ni seguidos: {files}."
+    },
+    "hook_none": {
+      "en": "Everyone you follow follows you back. Nice.",
+      "es": "Todas las cuentas que sigues te siguen de vuelta. ¡Bien!"
+    },
+    "hook_one": {
+      "en": "You just found 1 account that doesn’t follow you back.",
+      "es": "Acabas de descubrir 1 cuenta que no te sigue de vuelta."
+    },
+    "hook_many": {
+      "en": "You just found {n} accounts that don’t follow you back.",
+      "es": "Acabas de descubrir {n} cuentas que no te siguen de vuelta."
+    },
+    "restore_meta": {
+      "en": " {ghosts} not following back · {mutuals} mutuals",
+      "es": " {ghosts} no te siguen de vuelta · {mutuals} mutuos"
+    },
+    "restore_saved": {
+      "en": " · saved {when}",
+      "es": " · guardado el {when}"
+    },
+    "empty_mutuals": {
+      "en": "No mutual follows found.",
+      "es": "No se encontraron seguidores mutuos."
+    },
+    "empty_reverse": {
+      "en": "You follow everyone back!",
+      "es": "¡Sigues de vuelta a todos!"
+    },
+    "empty_ghosts": {
+      "en": "Everyone follows you back!",
+      "es": "¡Todos te siguen de vuelta!"
+    },
+    "empty_or_search": {
+      "en": "(or no matches found)",
+      "es": "(o la búsqueda no encontró nada)"
+    },
+    "meta_followed_you": {
+      "en": "Followed you",
+      "es": "Te siguió el"
+    },
+    "meta_you_followed": {
+      "en": "You followed",
+      "es": "Sigues desde el"
+    },
+    "view_profile": {
+      "en": "View Profile ↗",
+      "es": "Ver perfil ↗"
+    },
+    "copied": {
+      "en": "✓ Copied {n}",
+      "es": "✓ {n} copiados"
+    },
+    "copy_failed": {
+      "en": "✗ Copy failed",
+      "es": "✗ No se pudo copiar"
+    },
+    "reading": {
+      "en": "Reading…",
+      "es": "Leyendo…"
+    },
+    "compare_no_followers": {
+      "en": "✗ No followers list found. Add an Instagram export ZIP, or its followers_1 file.",
+      "es": "✗ No se encontró una lista de seguidores. Añade un ZIP de exportación de Instagram, o su archivo followers_1."
+    },
+    "compare_unreadable": {
+      "en": "✗ Could not read that file. Try the ZIP Instagram sent you, or unzip it and add followers_1.",
+      "es": "✗ No se pudo leer ese archivo. Prueba con el ZIP que te envió Instagram, o descomprímelo y añade followers_1."
+    },
+    "since_date": {
+      "en": "Since {date}",
+      "es": "Desde el {date}"
+    },
+    "since_older": {
+      "en": "Since your older export",
+      "es": "Desde tu exportación anterior"
+    },
+    "compared_with": {
+      "en": " (compared with {date})",
+      "es": " (comparado con el {date})"
+    },
+    "empty_unfollowed": {
+      "en": "Nobody unfollowed you in that time.",
+      "es": "Nadie te dejó de seguir en ese tiempo."
+    },
+    "empty_new_followers": {
+      "en": "No new followers in that time.",
+      "es": "No hay nuevos seguidores en ese tiempo."
+    },
+    "csv_unfollowed": {
+      "en": "unfollowed_you.csv",
+      "es": "te_dejaron_de_seguir.csv"
+    },
+    "csv_new_followers": {
+      "en": "new_followers.csv",
+      "es": "nuevos_seguidores.csv"
+    },
+    "csv_ghosts": {
+      "en": "not_following_back.csv",
+      "es": "no_te_siguen_de_vuelta.csv"
+    },
+    "csv_reverse": {
+      "en": "not_followed_back.csv",
+      "es": "no_sigues_de_vuelta.csv"
+    },
+    "csv_mutuals": {
+      "en": "mutuals.csv",
+      "es": "mutuos.csv"
+    },
+    "share_url": {
+      "en": "https://followeranalyzer.io/",
+      "es": "https://followeranalyzer.io/es/"
+    },
+    "share_text": {
+      "en": "I just found out who doesn’t follow me back on Instagram using Follower Analyzer — runs entirely in your browser, no login needed.",
+      "es": "Acabo de descubrir quién no me sigue de vuelta en Instagram con Follower Analyzer: funciona en tu navegador, sin iniciar sesión."
+    },
+    "inactive_invalid": {
+      "en": "Enter the number shown under Following on your Instagram profile.",
+      "es": "Escribe el número que aparece en Seguidos en tu perfil de Instagram."
+    },
+    "inactive_some": {
+      "en": "About {gap} of the {total} accounts on this list are probably inactive. Instagram’s export still lists them, but your profile doesn’t count them.",
+      "es": "Unas {gap} de las {total} cuentas de esta lista probablemente están inactivas. La exportación de Instagram aún las incluye, pero tu perfil no las cuenta."
+    },
+    "inactive_too_many": {
+      "en": "Your export lists {gap} more accounts than Instagram shows, more than this whole list. You’ve probably unfollowed people since you exported.",
+      "es": "Tu exportación incluye {gap} cuentas más de las que muestra Instagram, más que toda esta lista. Probablemente dejaste de seguir a gente después de exportar."
+    },
+    "inactive_match": {
+      "en": "Your export matches Instagram exactly, so the accounts on this list are probably all active.",
+      "es": "Tu exportación coincide exactamente con Instagram, así que probablemente todas las cuentas de esta lista están activas."
+    },
+    "inactive_fewer": {
+      "en": "Instagram shows {gap} more than your export. You’ve probably followed people since you exported, or the export’s date range wasn’t All time.",
+      "es": "Instagram muestra {gap} más que tu exportación. Probablemente seguiste a gente después de exportar, o el intervalo de fechas de la exportación no era Desde siempre."
+    }
+  }
+}
