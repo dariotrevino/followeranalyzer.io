@@ -20,10 +20,17 @@
 <title>Follower Analyzer for Instagram – See Who Doesn't Follow You Back</title>
 <meta name="description" content="Free, unlimited Instagram follower analyzer. See who unfollowed you and find who you follow that does not follow you back, fans you do not follow, and mutuals. Runs in your browser. Your export files are never uploaded." />
 <link rel="canonical" href="https://followeranalyzer.io/" />
+<!-- The same page in other languages. /es/ and /pt/ are generated from this
+     file by tools/build-locales.mjs; edit this page, then run that script. -->
+<link rel="alternate" hreflang="en" href="https://followeranalyzer.io/" />
+<link rel="alternate" hreflang="es" href="https://followeranalyzer.io/es/" />
+<link rel="alternate" hreflang="pt" href="https://followeranalyzer.io/pt/" />
+<link rel="alternate" hreflang="x-default" href="https://followeranalyzer.io/" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://followeranalyzer.io/" />
+<meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Follower Analyzer for Instagram – See Who Doesn't Follow You Back" />
-<meta property="og:description" content="Find who does not follow you back on Instagram. Drop your Instagram data export (ZIP, JSON, or HTML) — everything runs locally in your browser." />
+<meta property="og:description" content="Find who does not follow you back on Instagram. Add your Instagram data export (ZIP, JSON, or HTML); everything runs locally in your browser." />
 <meta property="og:site_name" content="Follower Analyzer" />
 <meta property="og:image" content="https://followeranalyzer.io/og-image.png" />
 <meta property="og:image:width" content="1200" />
@@ -35,7 +42,7 @@
 <meta name="twitter:description" content="Find who does not follow you back on Instagram. Free and unlimited, private, runs entirely in your browser." />
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XJJ4FBPKLH"></script>
-<script defer src="analytics.js"></script>
+<script defer src="/analytics.js"></script>
 <!-- Icons. Bing, Edge and older browsers only use favicon.ico; modern browsers
      prefer the SVG; Google's results want a square PNG at a multiple of 48px;
      iPhones use apple-touch-icon when the site is saved to the home screen. -->
@@ -45,13 +52,13 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="theme-color" content="#0a0a0f" />
 <!-- Start the heading and body fonts downloading right away instead of after the CSS is parsed -->
-<link rel="preload" href="fonts/syne-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="fonts/dm-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/syne-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/dm-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <style>
   /* Fonts are served from this site (see fonts/ for licenses), not Google Fonts */
-  @font-face { font-family: 'Syne'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('fonts/syne-latin-wght-normal.woff2') format('woff2'); }
-  @font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/dm-mono-latin-400-normal.woff2') format('woff2'); }
-  @font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/dm-mono-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Syne'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('/fonts/syne-latin-wght-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/dm-mono-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/dm-mono-latin-500-normal.woff2') format('woff2'); }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -104,7 +111,17 @@
   .topnav { display: flex; gap: 4px; }
   .topnav a { color: var(--body); text-decoration: none; font-size: 14px; padding: 6px 12px; border-radius: 8px; transition: background 0.15s, color 0.15s; }
   .topnav a:hover { background: var(--surface-2); color: var(--text); }
-  @media (max-width: 520px) { .topnav a.optional { display: none; } }
+  /* Widths measured with the longest (Spanish/Portuguese) labels: the full menu needs ~720px, FAQ alone ~530px */
+  @media (max-width: 740px) { .topnav a.optional { display: none; } }
+  .topbar-right { display: flex; align-items: center; gap: 8px; }
+  .langs { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 10px; }
+  .lang-link { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: 7px; transition: background 0.15s, color 0.15s; }
+  .lang-link:hover { color: var(--text); }
+  .lang-link[aria-current="page"] { background: var(--surface-2); color: var(--text); }
+  @media (max-width: 540px) { .topnav { display: none; } }
+  .brand { white-space: nowrap; }
+  @media (max-width: 380px) { .brand { white-space: normal; } }   /* very small phones: let the name wrap */
+  @media (max-width: 440px) { .brand { font-size: 14px; gap: 8px; } .brand svg { width: 24px; height: 24px; } .topbar { gap: 10px; } }
 
   /* ── Hero ── */
   .hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 56px; align-items: center; padding: 44px 0 64px; }
@@ -417,11 +434,18 @@
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Follower Analyzer home"><svg aria-hidden="true"><use href="#logo"/></svg>Follower Analyzer</a>
-    <nav class="topnav" aria-label="Page">
-      <a href="#how" class="optional">How it works</a>
-      <a href="#guides" class="optional">Guides</a>
-      <a href="#faq">FAQ</a>
-    </nav>
+    <div class="topbar-right">
+      <nav class="topnav" aria-label="Page">
+        <a href="#how" class="optional">How it works</a>
+        <a href="#guides" class="optional">Guides</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <nav class="langs" aria-label="Language">
+        <a class="lang-link" href="/" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+        <a class="lang-link" href="/es/" hreflang="es" lang="es" title="Español">ES</a>
+        <a class="lang-link" href="/pt/" hreflang="pt" lang="pt-BR" title="Português">PT</a>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
@@ -761,11 +785,13 @@
         <a class="guide-main" href="/guides/instagram-unfollow-notifications/">Does Instagram notify someone when you unfollow them?</a>
         <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
         <a class="guide-lang" href="/es/guias/notificaciones-dejar-de-seguir-instagram/" hreflang="es" lang="es">Español</a>
+        <a class="guide-lang" href="/pt/guias/notificacoes-deixar-de-seguir-instagram/" hreflang="pt" lang="pt-BR">Português</a>
       </li>
       <li class="guide-card">
         <a class="guide-main" href="/guides/see-who-unfollowed-you-on-instagram/">How to see who unfollowed you on Instagram</a>
         <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
         <a class="guide-lang" href="/es/guias/ver-quien-te-dejo-de-seguir-instagram/" hreflang="es" lang="es">Español</a>
+        <a class="guide-lang" href="/pt/guias/ver-quem-deixou-de-seguir-instagram/" hreflang="pt" lang="pt-BR">Português</a>
       </li>
     </ul>
   </section>
@@ -887,7 +913,7 @@
 }
 </script>
 
-<script defer src="app.js"></script>
+<script defer src="/app.js"></script>
 
 <!-- Floating coffee button -->
 <aside aria-label="Support Follower Analyzer">
