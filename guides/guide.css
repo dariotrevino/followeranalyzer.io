@@ -19,7 +19,9 @@
   --green: #3cffa5;
 }
 
-body { background: var(--bg); color: var(--body); font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 15px; line-height: 1.8; }
+/* Reading text uses the system sans, like the home page; DM Mono is for small labels. */
+body { background: var(--bg); color: var(--body); font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 16.5px; line-height: 1.75; }
+.eyebrow, .meta, .lang-link, code { font-family: 'DM Mono', ui-monospace, Menlo, monospace; }
 a { color: var(--accent2); text-underline-offset: 3px; }
 a:hover { color: var(--text); }
 :focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
@@ -49,7 +51,7 @@ ul, ol { padding-left: 22px; }
 li { margin-top: 8px; }
 li::marker { color: var(--accent); }
 strong { color: var(--text); font-weight: 500; }
-code { font-family: inherit; font-size: 13px; background: var(--surface); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; color: var(--text); }
+code { font-size: 13px; background: var(--surface); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; color: var(--text); }
 
 .note { margin-top: 22px; padding: 14px 18px; background: #1a1200; border: 1px solid #2e2000; border-radius: 10px; color: var(--accent2); font-size: 14px; }
 .note strong { color: var(--accent2); }

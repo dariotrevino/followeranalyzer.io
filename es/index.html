@@ -310,6 +310,9 @@
   .user-meta { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
   .user-link { font-size: 13px; font-weight: 500; color: var(--body); text-decoration: none; border: 1px solid var(--border-strong); border-radius: 8px; padding: 6px 12px; transition: border-color 0.15s, color 0.15s, background 0.15s; white-space: nowrap; flex-shrink: 0; }
   .user-link:hover { border-color: var(--accent2); color: var(--accent2); }
+  .more-btn { display: block; width: 100%; padding: 14px; background: none; border: none; border-top: 1px solid var(--border); color: var(--accent2); font-family: var(--sans); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .more-btn:hover { background: var(--surface-2); color: var(--text); }
+  .more-btn:focus-visible { outline-offset: -3px; }
   .empty-state { text-align: center; padding: 56px 20px; color: var(--muted); font-size: 14px; line-height: 1.8; }
   .empty-state .big { font-size: 40px; margin-bottom: 8px; }
 
@@ -683,7 +686,7 @@
       <li>
         <h3>Pide tu exportación</h3>
         <p>En el Centro de cuentas de Instagram, exporta solo <strong>Seguidores y seguidos</strong>.</p>
-        <span class="must">Intervalo de fechas: Desde siempre</span>
+        <span class="must">Intervalo de fechas: Desde el principio</span>
       </li>
       <li>
         <h3>Añade el ZIP aquí</h3>
@@ -709,7 +712,7 @@
             Toca <strong>Personalizar exportación</strong> y configura tres cosas:
             <div class="substeps">
               <div class="substep"><div class="substep-bullet"></div><span><strong>Información:</strong> toca "Personalizar información", desmarca todo y luego selecciona <strong>Conexiones &gt; Seguidores y seguidos</strong> únicamente</span></div>
-              <div class="substep"><div class="substep-bullet"></div><span><strong>Intervalo de fechas:</strong> elige <strong>Desde siempre</strong>. Es clave, o tus números estarán incompletos</span></div>
+              <div class="substep"><div class="substep-bullet"></div><span><strong>Intervalo de fechas:</strong> elige <strong>Desde el principio</strong>. Es clave, o tus números estarán incompletos</span></div>
               <div class="substep"><div class="substep-bullet"></div><span><strong>Formato:</strong> elige <strong>JSON</strong> o <strong>HTML</strong>. Ambos funcionan</span></div>
             </div>
           </span>
@@ -738,7 +741,7 @@
     <div class="faq-list">
     <details class="faq-item">
       <summary>¿Cómo veo quién no me sigue de vuelta en Instagram?</summary>
-      <div class="faq-answer">Exporta tus datos de seguidores y seguidos desde Instagram (Centro de cuentas, luego Tu información y permisos, luego Exportar tu información) con el intervalo de fechas en <strong>Desde siempre</strong>. Añade el ZIP, o los archivos de seguidores y seguidos, en esta página. Obtendrás tres listas: quién no te sigue de vuelta, a quién no sigues de vuelta y tus mutuos.</div>
+      <div class="faq-answer">Exporta tus datos de seguidores y seguidos desde Instagram (Centro de cuentas, luego Tu información y permisos, luego Exportar tu información) con el intervalo de fechas en <strong>Desde el principio</strong>. Añade el ZIP, o los archivos de seguidores y seguidos, en esta página. Obtendrás tres listas: quién no te sigue de vuelta, a quién no sigues de vuelta y tus mutuos.</div>
     </details>
     <details class="faq-item">
       <summary>¿Puedo ver quién me dejó de seguir en Instagram?</summary>
@@ -762,7 +765,7 @@
     </details>
     <details class="faq-item">
       <summary>¿Por qué mis números no coinciden con la app de Instagram?</summary>
-      <div class="faq-answer">Normalmente por las cuentas inactivas. La exportación de Instagram aún incluye cuentas desactivadas o eliminadas, pero tu perfil no las cuenta, así que el número de "Sigues" de la exportación suele ser mayor que el de la app. En la pestaña No te siguen de vuelta, escribe el número de Seguidos de tu perfil para ver aproximadamente cuántas están inactivas. Si en cambio a la exportación le faltan personas, probablemente su intervalo de fechas no estaba en Desde siempre.</div>
+      <div class="faq-answer">Normalmente por las cuentas inactivas. La exportación de Instagram aún incluye cuentas desactivadas o eliminadas, pero tu perfil no las cuenta, así que el número de "Sigues" de la exportación suele ser mayor que el de la app. En la pestaña No te siguen de vuelta, escribe el número de Seguidos de tu perfil para ver aproximadamente cuántas están inactivas. Si en cambio a la exportación le faltan personas, probablemente su intervalo de fechas no estaba en Desde el principio.</div>
     </details>
     <details class="faq-item">
       <summary>¿Exporto en JSON o en HTML?</summary>
@@ -841,7 +844,7 @@
       "name": "¿Cómo veo quién no me sigue de vuelta en Instagram?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Exporta tus datos de seguidores y seguidos desde Instagram con el intervalo de fechas en Desde siempre y añade el ZIP o los archivos en Follower Analyzer. Obtendrás listas de quién no te sigue de vuelta, a quién no sigues de vuelta y tus mutuos."
+        "text": "Exporta tus datos de seguidores y seguidos desde Instagram con el intervalo de fechas en Desde el principio y añade el ZIP o los archivos en Follower Analyzer. Obtendrás listas de quién no te sigue de vuelta, a quién no sigues de vuelta y tus mutuos."
       }
     },
     {
@@ -889,7 +892,7 @@
       "name": "¿Por qué mis números no coinciden con la app de Instagram?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Normalmente por las cuentas inactivas. La exportación de Instagram aún incluye cuentas desactivadas o eliminadas, pero tu perfil no las cuenta, así que el número de seguidos de la exportación suele ser mayor. Si en cambio a la exportación le faltan personas, probablemente su intervalo de fechas no estaba en Desde siempre."
+        "text": "Normalmente por las cuentas inactivas. La exportación de Instagram aún incluye cuentas desactivadas o eliminadas, pero tu perfil no las cuenta, así que el número de seguidos de la exportación suele ser mayor. Si en cambio a la exportación le faltan personas, probablemente su intervalo de fechas no estaba en Desde el principio."
       }
     },
     {

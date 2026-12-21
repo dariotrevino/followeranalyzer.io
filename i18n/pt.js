@@ -31,6 +31,7 @@ window.FA_STRINGS = {
     "empty_or_search": "(ou a pesquisa não encontrou nada)",
     "meta_followed_you": "Te seguiu em",
     "meta_you_followed": "Você segue desde",
+    "show_more": "Mostrar mais {n} (faltam {left})",
     "view_profile": "Ver perfil ↗",
     "copied": "✓ {n} copiados",
     "copy_failed": "✗ Não foi possível copiar",
@@ -53,6 +54,6 @@ window.FA_STRINGS = {
     "inactive_some": "Cerca de {gap} das {total} contas desta lista provavelmente estão inativas. A exportação do Instagram ainda lista essas contas, mas seu perfil não as conta.",
     "inactive_too_many": "Sua exportação lista {gap} contas a mais do que o Instagram mostra, mais do que esta lista inteira. Você provavelmente deixou de seguir pessoas depois de exportar.",
     "inactive_match": "Sua exportação bate exatamente com o Instagram, então provavelmente todas as contas desta lista estão ativas.",
-    "inactive_fewer": "O Instagram mostra {gap} a mais do que sua exportação. Você provavelmente seguiu pessoas depois de exportar, ou o intervalo de datas da exportação não era Todo o período."
+    "inactive_fewer": "O Instagram mostra {gap} a mais do que sua exportação. Você provavelmente seguiu pessoas depois de exportar, ou o intervalo de datas da exportação não era Desde o início."
   }
 };
