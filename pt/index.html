@@ -310,6 +310,9 @@
   .user-meta { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
   .user-link { font-size: 13px; font-weight: 500; color: var(--body); text-decoration: none; border: 1px solid var(--border-strong); border-radius: 8px; padding: 6px 12px; transition: border-color 0.15s, color 0.15s, background 0.15s; white-space: nowrap; flex-shrink: 0; }
   .user-link:hover { border-color: var(--accent2); color: var(--accent2); }
+  .more-btn { display: block; width: 100%; padding: 14px; background: none; border: none; border-top: 1px solid var(--border); color: var(--accent2); font-family: var(--sans); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .more-btn:hover { background: var(--surface-2); color: var(--text); }
+  .more-btn:focus-visible { outline-offset: -3px; }
   .empty-state { text-align: center; padding: 56px 20px; color: var(--muted); font-size: 14px; line-height: 1.8; }
   .empty-state .big { font-size: 40px; margin-bottom: 8px; }
 
@@ -683,7 +686,7 @@
       <li>
         <h3>Peça sua exportação</h3>
         <p>Na Central de Contas do Instagram, exporte só <strong>Seguidores e seguindo</strong>.</p>
-        <span class="must">Intervalo de datas: Todo o período</span>
+        <span class="must">Intervalo de datas: Desde o início</span>
       </li>
       <li>
         <h3>Adicione o ZIP aqui</h3>
@@ -709,7 +712,7 @@
             Toque em <strong>Personalizar exportação</strong> e configure três coisas:
             <div class="substeps">
               <div class="substep"><div class="substep-bullet"></div><span><strong>Informações:</strong> toque em "Personalizar informações", desmarque tudo e selecione <strong>Conexões &gt; Seguidores e seguindo</strong> apenas</span></div>
-              <div class="substep"><div class="substep-bullet"></div><span><strong>Intervalo de datas:</strong> escolha <strong>Todo o período</strong>. Isso é essencial, senão seus números ficam incompletos</span></div>
+              <div class="substep"><div class="substep-bullet"></div><span><strong>Intervalo de datas:</strong> escolha <strong>Desde o início</strong>. Isso é essencial, senão seus números ficam incompletos</span></div>
               <div class="substep"><div class="substep-bullet"></div><span><strong>Formato:</strong> escolha <strong>JSON</strong> ou <strong>HTML</strong>. Os dois funcionam</span></div>
             </div>
           </span>
@@ -738,7 +741,7 @@
     <div class="faq-list">
     <details class="faq-item">
       <summary>Como vejo quem não me segue de volta no Instagram?</summary>
-      <div class="faq-answer">Exporte seus dados de seguidores e seguindo do Instagram (Central de Contas, depois Suas informações e permissões, depois Exportar suas informações) com o intervalo de datas em <strong>Todo o período</strong>. Adicione o ZIP, ou os arquivos de seguidores e seguindo, nesta página. Você terá três listas: quem não te segue de volta, quem você não segue de volta e seus mútuos.</div>
+      <div class="faq-answer">Exporte seus dados de seguidores e seguindo do Instagram (Central de Contas, depois Suas informações e permissões, depois Exportar suas informações) com o intervalo de datas em <strong>Desde o início</strong>. Adicione o ZIP, ou os arquivos de seguidores e seguindo, nesta página. Você terá três listas: quem não te segue de volta, quem você não segue de volta e seus mútuos.</div>
     </details>
     <details class="faq-item">
       <summary>Dá para ver quem deixou de me seguir no Instagram?</summary>
@@ -762,7 +765,7 @@
     </details>
     <details class="faq-item">
       <summary>Por que meus números não batem com o app do Instagram?</summary>
-      <div class="faq-answer">Normalmente por causa de contas inativas. A exportação do Instagram ainda lista contas desativadas ou excluídas, mas seu perfil não as conta, então o número de "Você segue" da exportação costuma ser maior que o do app. Na aba Não te seguem de volta, digite o número de Seguindo do seu perfil para ver mais ou menos quantas estão inativas. Se, ao contrário, faltar gente na exportação, provavelmente o intervalo de datas não estava em Todo o período.</div>
+      <div class="faq-answer">Normalmente por causa de contas inativas. A exportação do Instagram ainda lista contas desativadas ou excluídas, mas seu perfil não as conta, então o número de "Você segue" da exportação costuma ser maior que o do app. Na aba Não te seguem de volta, digite o número de Seguindo do seu perfil para ver mais ou menos quantas estão inativas. Se, ao contrário, faltar gente na exportação, provavelmente o intervalo de datas não estava em Desde o início.</div>
     </details>
     <details class="faq-item">
       <summary>Exporto em JSON ou HTML?</summary>
@@ -841,7 +844,7 @@
       "name": "Como vejo quem não me segue de volta no Instagram?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Exporte seus dados de seguidores e seguindo do Instagram com o intervalo de datas em Todo o período e adicione o ZIP ou os arquivos no Follower Analyzer. Você recebe listas de quem não te segue de volta, quem você não segue de volta e seus mútuos."
+        "text": "Exporte seus dados de seguidores e seguindo do Instagram com o intervalo de datas em Desde o início e adicione o ZIP ou os arquivos no Follower Analyzer. Você recebe listas de quem não te segue de volta, quem você não segue de volta e seus mútuos."
       }
     },
     {
@@ -889,7 +892,7 @@
       "name": "Por que meus números não batem com o app do Instagram?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Normalmente por causa de contas inativas. A exportação do Instagram ainda lista contas desativadas ou excluídas, mas seu perfil não as conta, então o número de seguindo da exportação costuma ser maior. Se, ao contrário, faltar gente na exportação, provavelmente o intervalo de datas não estava em Todo o período."
+        "text": "Normalmente por causa de contas inativas. A exportação do Instagram ainda lista contas desativadas ou excluídas, mas seu perfil não as conta, então o número de seguindo da exportação costuma ser maior. Se, ao contrário, faltar gente na exportação, provavelmente o intervalo de datas não estava em Desde o início."
       }
     },
     {

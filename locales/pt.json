@@ -116,7 +116,7 @@
     "Request your export": "Peça sua exportação",
     "In Instagram's Accounts Center, export only": "Na Central de Contas do Instagram, exporte só",
     "Followers and following": "Seguidores e seguindo",
-    "Set date range to All time": "Intervalo de datas: Todo o período",
+    "Set date range to All time": "Intervalo de datas: Desde o início",
     "Add the ZIP here": "Adicione o ZIP aqui",
     "Instagram emails you when it's ready. Add the ZIP as-is; there's nothing to unzip.": "O Instagram te manda um e-mail quando estiver pronta. Adicione o ZIP do jeito que veio; não precisa descompactar nada.",
     "See your lists": "Veja suas listas",
@@ -143,7 +143,7 @@
     "only": "apenas",
     "Date range:": "Intervalo de datas:",
     "set to": "escolha",
-    "All time": "Todo o período",
+    "All time": "Desde o início",
     ". This is critical, or your counts will be incomplete": ". Isso é essencial, senão seus números ficam incompletos",
     "Format:": "Formato:",
     "choose": "escolha",
@@ -181,7 +181,7 @@
     "Nothing from your export. The files, and the lists built from them, are never uploaded or sent anywhere. The only thing on this page that uses the network is Google Analytics, which counts visits and which steps and buttons get used, such as finishing an analysis, exporting a list or clicking Buy me a coffee. It sees the usual visit details (browser, device, rough location) and nothing from your export: no usernames, no file names and no list sizes. Nothing is saved in your browser either, unless you tick": "Nada da sua exportação. Os arquivos, e as listas criadas a partir deles, nunca são enviados para lugar nenhum. A única coisa nesta página que usa a rede é o Google Analytics, que conta as visitas e quais etapas e botões são usados, como terminar uma análise, exportar uma lista ou clicar em Me pague um café. Ele vê os dados comuns de uma visita (navegador, dispositivo, localização aproximada) e nada da sua exportação: nem usuários, nem nomes de arquivo, nem tamanhos de listas. Nada é salvo no seu navegador também, a menos que você marque",
     "Remember this analysis": "Lembrar esta análise",
     "Why don't my numbers match the Instagram app?": "Por que meus números não batem com o app do Instagram?",
-    "Usually because of inactive accounts. Instagram's export still lists accounts that were deactivated or deleted, but your profile doesn't count them, so the export's \"You follow\" number is often higher than the app's. On the Not Following You Back tab, enter the Following number from your profile to see roughly how many are inactive. If the export is missing people instead, its date range probably wasn't set to All time.": "Normalmente por causa de contas inativas. A exportação do Instagram ainda lista contas desativadas ou excluídas, mas seu perfil não as conta, então o número de \"Você segue\" da exportação costuma ser maior que o do app. Na aba Não te seguem de volta, digite o número de Seguindo do seu perfil para ver mais ou menos quantas estão inativas. Se, ao contrário, faltar gente na exportação, provavelmente o intervalo de datas não estava em Todo o período.",
+    "Usually because of inactive accounts. Instagram's export still lists accounts that were deactivated or deleted, but your profile doesn't count them, so the export's \"You follow\" number is often higher than the app's. On the Not Following You Back tab, enter the Following number from your profile to see roughly how many are inactive. If the export is missing people instead, its date range probably wasn't set to All time.": "Normalmente por causa de contas inativas. A exportação do Instagram ainda lista contas desativadas ou excluídas, mas seu perfil não as conta, então o número de \"Você segue\" da exportação costuma ser maior que o do app. Na aba Não te seguem de volta, digite o número de Seguindo do seu perfil para ver mais ou menos quantas estão inativas. Se, ao contrário, faltar gente na exportação, provavelmente o intervalo de datas não estava em Desde o início.",
     "Should I export as JSON or HTML?": "Exporto em JSON ou HTML?",
     "Either works. Follower Analyzer reads both formats, and files are sorted automatically by name.": "Qualquer um serve. O Follower Analyzer lê os dois formatos e reconhece os arquivos automaticamente pelo nome.",
     "Does it work for business and creator accounts?": "Funciona com contas comerciais e de criador?",
@@ -221,7 +221,7 @@
     "Any": "Qualquer um",
     "Requires JavaScript": "Requer JavaScript",
     "How do I see who doesn't follow me back on Instagram?": "Como vejo quem não me segue de volta no Instagram?",
-    "Export your followers and following data from Instagram with the date range set to All time, then add the ZIP or the files on Follower Analyzer. You get lists of who doesn't follow you back, who you don't follow back, and mutuals.": "Exporte seus dados de seguidores e seguindo do Instagram com o intervalo de datas em Todo o período e adicione o ZIP ou os arquivos no Follower Analyzer. Você recebe listas de quem não te segue de volta, quem você não segue de volta e seus mútuos.",
+    "Export your followers and following data from Instagram with the date range set to All time, then add the ZIP or the files on Follower Analyzer. You get lists of who doesn't follow you back, who you don't follow back, and mutuals.": "Exporte seus dados de seguidores e seguindo do Instagram com o intervalo de datas em Desde o início e adicione o ZIP ou os arquivos no Follower Analyzer. Você recebe listas de quem não te segue de volta, quem você não segue de volta e seus mútuos.",
     "Can I see who unfollowed me on Instagram?": "Dá para ver quem deixou de me seguir no Instagram?",
     "Yes, by comparing two exports. Analyze today's export, then open the Unfollowed you tab and add one you downloaded earlier to see who unfollowed you and who started following you in between.": "Sim, comparando duas exportações. Analise a exportação de hoje, abra a aba Deixaram de te seguir e adicione uma que você baixou antes para ver quem deixou de te seguir e quem começou a te seguir nesse meio-tempo.",
     "Does Instagram notify anyone when I check?": "O Instagram avisa alguém quando eu confiro?",
@@ -233,7 +233,7 @@
     "What information leaves my browser?": "Que informações saem do meu navegador?",
     "Nothing from your export. The files and the lists built from them are never uploaded or sent anywhere. The only thing that uses the network is Google Analytics, which counts visits and which buttons get used and sees nothing from your export. Nothing is saved in your browser unless you tick Remember this analysis.": "Nada da sua exportação. Os arquivos e as listas criadas a partir deles nunca são enviados para lugar nenhum. A única coisa que usa a rede é o Google Analytics, que conta as visitas e quais botões são usados, e não vê nada da sua exportação. Nada é salvo no seu navegador a menos que você marque Lembrar esta análise.",
     "Why don't my numbers match the Instagram app?": "Por que meus números não batem com o app do Instagram?",
-    "Usually because of inactive accounts. Instagram's export still lists accounts that were deactivated or deleted, but your profile doesn't count them, so the export's following number is often higher. If the export is missing people instead, its date range probably wasn't set to All time.": "Normalmente por causa de contas inativas. A exportação do Instagram ainda lista contas desativadas ou excluídas, mas seu perfil não as conta, então o número de seguindo da exportação costuma ser maior. Se, ao contrário, faltar gente na exportação, provavelmente o intervalo de datas não estava em Todo o período.",
+    "Usually because of inactive accounts. Instagram's export still lists accounts that were deactivated or deleted, but your profile doesn't count them, so the export's following number is often higher. If the export is missing people instead, its date range probably wasn't set to All time.": "Normalmente por causa de contas inativas. A exportação do Instagram ainda lista contas desativadas ou excluídas, mas seu perfil não as conta, então o número de seguindo da exportação costuma ser maior. Se, ao contrário, faltar gente na exportação, provavelmente o intervalo de datas não estava em Desde o início.",
     "Should I export as JSON or HTML?": "Exporto em JSON ou HTML?",
     "Either works. Follower Analyzer reads both.": "Qualquer um serve. O Follower Analyzer lê os dois.",
     "Does it work for business and creator accounts?": "Funciona com contas comerciais e de criador?",
@@ -448,7 +448,11 @@
     },
     "inactive_fewer": {
       "en": "Instagram shows {gap} more than your export. You’ve probably followed people since you exported, or the export’s date range wasn’t All time.",
-      "pt": "O Instagram mostra {gap} a mais do que sua exportação. Você provavelmente seguiu pessoas depois de exportar, ou o intervalo de datas da exportação não era Todo o período."
+      "pt": "O Instagram mostra {gap} a mais do que sua exportação. Você provavelmente seguiu pessoas depois de exportar, ou o intervalo de datas da exportação não era Desde o início."
+    },
+    "show_more": {
+      "en": "Show {n} more ({left} left)",
+      "pt": "Mostrar mais {n} (faltam {left})"
     }
   }
 }

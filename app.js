@@ -77,13 +77,33 @@ function usernameFromHref(href) {
   return m ? cleanUsername(m[1]) : null;
 }
 
+// HTML exports write dates as text in the account's language ("Jan 05, 2024
+// 3:45 pm", "ene 05, 2024 3:45 pm", "5 de fev. de 2024 15:45"). Browsers only
+// understand the English ones, so Spanish and Portuguese months are read here.
+// Returns milliseconds, or 0 if the text is not a date we recognise.
+const MONTHS = {
+  jan: 0, ene: 0, feb: 1, fev: 1, mar: 2, apr: 3, abr: 3, may: 4, mai: 4, jun: 5,
+  jul: 6, aug: 7, ago: 7, sep: 8, set: 8, oct: 9, out: 9, nov: 10, dec: 11, dic: 11, dez: 11
+};
+function parseExportDate(text) {
+  const s = text.toLowerCase();
+  const word = (s.match(/\p{L}{3,}/gu) || []).find(w => w.slice(0, 3) in MONTHS);
+  const year = s.match(/\b(20\d\d)\b/);
+  const day = s.match(/\b(\d{1,2})\b(?!:)/);
+  if (!word || !year || !day) return Date.parse(text) || 0;
+  const clock = s.match(/\b(\d{1,2}):(\d\d)(?::(\d\d))?\s*([ap])?/);
+  let hour = clock ? Number(clock[1]) : 0;
+  if (clock && clock[4]) hour = (hour % 12) + (clock[4] === 'p' ? 12 : 0);
+  return new Date(Number(year[1]), MONTHS[word.slice(0, 3)], Number(day[1]), hour, clock ? Number(clock[2]) : 0, clock && clock[3] ? Number(clock[3]) : 0).getTime() || 0;
+}
+
 // The only shape a user record is allowed to have. The profile link is always
 // rebuilt from the validated username, never copied from the file.
 // ts is the follow time in milliseconds (0 if unknown), used for sorting.
 function makeUser(username, date, ts) {
   const cleanDate = typeof date === 'string' ? date.trim().slice(0, 40) : '';
   let time = Number(ts);
-  if (!Number.isFinite(time) || time <= 0) time = Date.parse(cleanDate) || 0;
+  if (!Number.isFinite(time) || time <= 0) time = parseExportDate(cleanDate);
   return {
     username,
     href: 'https://www.instagram.com/' + username,
@@ -504,11 +524,11 @@ function runAnalysis(options) {
   reverseList = followersData.filter(u => !followingSet.has(u.username));
   mutualList  = followingData.filter(u => followerSet.has(u.username));
 
-  document.getElementById('statGhosts').textContent    = ghostList.length;
-  document.getElementById('statReverse').textContent   = reverseList.length;
-  document.getElementById('statMutuals').textContent   = mutualList.length;
-  document.getElementById('statFollowing').textContent = followingData.length;
-  document.getElementById('statFollowers').textContent = followersData.length;
+  document.getElementById('statGhosts').textContent    = num(ghostList.length);
+  document.getElementById('statReverse').textContent   = num(reverseList.length);
+  document.getElementById('statMutuals').textContent   = num(mutualList.length);
+  document.getElementById('statFollowing').textContent = num(followingData.length);
+  document.getElementById('statFollowers').textContent = num(followersData.length);
   totals = { following: followingData.length, followers: followersData.length };
   analyzed = true;
   updateZoneUI();
@@ -658,11 +678,11 @@ function offerRestore() {
       following: followingData ? followingData.length : savedCount(c.following),
       followers: followersData ? followersData.length : savedCount(c.followers)
     };
-    document.getElementById('statGhosts').textContent    = ghostList.length;
-    document.getElementById('statReverse').textContent   = reverseList.length;
-    document.getElementById('statMutuals').textContent   = mutualList.length;
-    document.getElementById('statFollowing').textContent = totals.following != null ? totals.following : '—';
-    document.getElementById('statFollowers').textContent = totals.followers != null ? totals.followers : '—';
+    document.getElementById('statGhosts').textContent    = num(ghostList.length);
+    document.getElementById('statReverse').textContent   = num(reverseList.length);
+    document.getElementById('statMutuals').textContent   = num(mutualList.length);
+    document.getElementById('statFollowing').textContent = totals.following != null ? num(totals.following) : '—';
+    document.getElementById('statFollowers').textContent = totals.followers != null ? num(totals.followers) : '—';
 
     resetInactiveEstimate();
     resetCompare();
@@ -712,7 +732,34 @@ function renderList(list, listId, mode) {
   const cardClass = isMutual ? ' mutual-hover' : isReverse ? ' blue-hover' : '';
   const avatarClass = isMutual ? ' purple' : isReverse ? ' blue' : '';
   const metaLabel = isReverse ? t('meta_followed_you', 'Followed you') : t('meta_you_followed', 'You followed');
-  el.innerHTML = list.map((u, i) => userCardHTML(u, i, { cardClass, avatarClass, metaLabel })).join('');
+  fillList(el, list, (u, i) => userCardHTML(u, i, { cardClass, avatarClass, metaLabel }));
+}
+
+// Draws a list a page at a time. Drawing thousands of rows at once froze phones
+// for seconds and pushed the buttons under the list out of reach. Search, copy
+// and CSV always work on the whole list, not just the rows drawn so far.
+const ROWS_FIRST = 100;
+const ROWS_MORE = 200;
+function fillList(el, list, rowHTML) {
+  el.innerHTML = list.slice(0, ROWS_FIRST).map(rowHTML).join('');
+  let drawn = Math.min(ROWS_FIRST, list.length);
+  if (drawn === list.length) return;
+
+  const more = document.createElement('button');
+  more.type = 'button';
+  more.className = 'more-btn';
+  const label = () => {
+    more.textContent = t('show_more', 'Show {n} more ({left} left)', { n: num(Math.min(ROWS_MORE, list.length - drawn)), left: num(list.length - drawn) });
+  };
+  more.addEventListener('click', () => {
+    more.insertAdjacentHTML('beforebegin', list.slice(drawn, drawn + ROWS_MORE).map(rowHTML).join(''));
+    // Keyboard users continue from the first new row.
+    el.children[drawn].querySelector('a').focus({ preventScroll: true });
+    drawn = Math.min(drawn + ROWS_MORE, list.length);
+    if (drawn === list.length) more.remove(); else label();
+  });
+  label();
+  el.append(more);
 }
 
 // The one card template, used by every list. Everything that came from an
@@ -914,12 +961,12 @@ function showCompareResults(beforeDate, afterDate) {
   document.getElementById('countUnfollowed').textContent = num(n);
 
   const card = (u, i, avatarClass) => userCardHTML(u, i, { cardClass: ' compare-row', avatarClass, metaLabel: t('meta_followed_you', 'Followed you') });
-  document.getElementById('listUnfollowed').innerHTML = n
-    ? unfollowedList.map((u, i) => card(u, i, ' orange')).join('')
-    : '<div class="empty-state"><div class="big">🎉</div>' + esc(t('empty_unfollowed', 'Nobody unfollowed you in that time.')) + '</div>';
-  document.getElementById('listNewFollowers').innerHTML = m
-    ? newFollowerList.map((u, i) => card(u, i, ' green')).join('')
-    : '<div class="empty-state">' + esc(t('empty_new_followers', 'No new followers in that time.')) + '</div>';
+  const unfollowedEl = document.getElementById('listUnfollowed');
+  if (n) fillList(unfollowedEl, unfollowedList, (u, i) => card(u, i, ' orange'));
+  else unfollowedEl.innerHTML = '<div class="empty-state"><div class="big">🎉</div>' + esc(t('empty_unfollowed', 'Nobody unfollowed you in that time.')) + '</div>';
+  const newEl = document.getElementById('listNewFollowers');
+  if (m) fillList(newEl, newFollowerList, (u, i) => card(u, i, ' green'));
+  else newEl.innerHTML = '<div class="empty-state">' + esc(t('empty_new_followers', 'No new followers in that time.')) + '</div>';
 
   document.getElementById('compareStart').hidden = true;
   document.getElementById('compareResults').hidden = false;
