@@ -144,7 +144,6 @@
     "Date range:": "Intervalo de datas:",
     "set to": "escolha",
     "All time": "Desde o início",
-    ". This is critical, or your counts will be incomplete": ". Isso é essencial, senão seus números ficam incompletos",
     "Format:": "Formato:",
     "choose": "escolha",
     "or": "ou",
@@ -192,7 +191,10 @@
     ", but you never have to.": ", mas nunca é obrigatório.",
     "More about followers and unfollows": "Mais sobre seguidores e unfollows",
     "Follower Analyzer is a free, private tool. Your export is analyzed in your browser and never uploaded. Not affiliated with or endorsed by Instagram or Meta.": "O Follower Analyzer é uma ferramenta grátis e privada. Sua exportação é analisada no seu navegador e nunca é enviada. Não é afiliado nem endossado pelo Instagram ou pela Meta.",
-    "Privacy": "Privacidade"
+    "Privacy": "Privacidade",
+    ". Instagram usually starts with only the last year, which leaves people out": ". O Instagram costuma começar só com o último ano, e isso deixa gente de fora",
+    "This export may be incomplete": "Esta exportação pode estar incompleta",
+    "How to export with All time": "Como exportar desde o início"
   },
   "attrs": {
     "Free, unlimited Instagram follower analyzer. See who unfollowed you and find who you follow that does not follow you back, fans you do not follow, and mutuals. Runs in your browser. Your export files are never uploaded.": "Analisador de seguidores do Instagram grátis e ilimitado. Veja quem deixou de te seguir e descubra quem não te segue de volta, quem você não segue e seus seguidores mútuos. Funciona no seu navegador. Seus arquivos nunca são enviados.",
@@ -453,6 +455,14 @@
     "show_more": {
       "en": "Show {n} more ({left} left)",
       "pt": "Mostrar mais {n} (faltam {left})"
+    },
+    "range_warning": {
+      "en": "One of its lists only goes back to {date}. If your account is older than that, people are missing, and some who do follow you can show up as not following you back. Before you unfollow anyone, export again with the date range set to All time.",
+      "pt": "Uma das listas dela só vai até {date}. Se sua conta é mais antiga que isso, falta gente, e algumas pessoas que te seguem podem aparecer como se não te seguissem de volta. Antes de deixar de seguir alguém, exporte de novo com o intervalo de datas em Desde o início."
+    },
+    "compare_range_warning": {
+      "en": "The export you added only goes back to {date}. If your account is older than that, these lists may be wrong. Compare exports made with All time.",
+      "pt": "A exportação que você adicionou só vai até {date}. Se sua conta é mais antiga que isso, estas listas podem estar erradas. Compare exportações feitas com Desde o início."
     }
   }
 }

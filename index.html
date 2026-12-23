@@ -316,6 +316,10 @@
 
   .export-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 
+  .range-warning { margin-bottom: 18px; padding: 16px 20px; background: rgba(255,154,60,0.08); border: 1px solid rgba(255,154,60,0.45); border-radius: var(--radius); font-size: 14.5px; line-height: 1.6; color: var(--body); }
+  .range-warning strong { display: block; color: var(--accent2); font-size: 16px; }
+  .range-warning p { margin: 4px 0 8px; }
+
   /* Who unfollowed you */
   .compare-intro { margin-bottom: 14px; }
   .compare-intro p { margin-top: 6px; font-size: 14.5px; color: var(--body); max-width: 620px; }
@@ -508,6 +512,13 @@
   </section>
 
   <div id="results" class="narrow">
+    <!-- Shown when the export looks cut short (see "Incomplete exports" in app.js) -->
+    <div class="range-warning" id="rangeWarning" role="alert" hidden>
+      <strong>This export may be incomplete</strong>
+      <p id="rangeWarningText"></p>
+      <a href="#exportGuide">How to export with All time</a>
+    </div>
+
     <!-- Post-analysis banner -->
     <div class="coffee-banner" id="coffeeBanner" role="region" aria-label="Support Follower Analyzer">
       <div class="banner-cup" aria-hidden="true">☕</div>
@@ -646,6 +657,7 @@
           </div>
           <button type="button" class="text-btn" id="compareAgain">Compare with a different export</button>
         </div>
+        <p class="range-warning" id="compareWarning" hidden></p>
         <div class="compare-stats">
           <div class="stat-card"><div class="stat-num orange" id="statUnfollowed">0</div><div class="stat-label">Unfollowed you</div></div>
           <div class="stat-card"><div class="stat-num green" id="statNewFollowers">0</div><div class="stat-label">New followers</div></div>
@@ -710,7 +722,7 @@
             Tap <strong>Customize export</strong> and set three things:
             <div class="substeps">
               <div class="substep"><div class="substep-bullet"></div><span><strong>Information:</strong> tap "Customize information", clear all, then select <strong>Connections &gt; Followers and following</strong> only</span></div>
-              <div class="substep"><div class="substep-bullet"></div><span><strong>Date range:</strong> set to <strong>All time</strong>. This is critical, or your counts will be incomplete</span></div>
+              <div class="substep"><div class="substep-bullet"></div><span><strong>Date range:</strong> set to <strong>All time</strong>. Instagram usually starts with only the last year, which leaves people out</span></div>
               <div class="substep"><div class="substep-bullet"></div><span><strong>Format:</strong> choose <strong>JSON</strong> or <strong>HTML</strong>. Both work</span></div>
             </div>
           </span>
