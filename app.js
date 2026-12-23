@@ -539,11 +539,49 @@ function runAnalysis(options) {
   renderAllLists();
   document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
+  const incomplete = showRangeWarning();
   if (!options.fromRestore) {
     syncSavedAnalysis();
     track('analysis_completed');
-    showSupportPrompts();
+    // Don't celebrate (or ask for a coffee over) results that look wrong.
+    if (incomplete) document.getElementById('coffeeBanner').classList.remove('visible');
+    else showSupportPrompts();
   }
+}
+
+// ── Incomplete exports ─────────────────────────────────────────────────────
+//
+// Instagram's export form usually starts on "last year", not "All time". An
+// export made that way leaves out everyone who followed earlier, and they then
+// look like people who don't follow back. If a list has no follow older than
+// about a year before the export was made, it was probably cut short.
+const YEAR_AND_A_BIT = 372 * 24 * 60 * 60 * 1000;
+
+// Returns the oldest follow time if the list looks cut short, otherwise 0.
+// exportDate is 0 when unknown (loose files, restored analyses); the newest
+// follow is then the best stand-in.
+function cutShortSince(list, exportDate) {
+  let oldest = Infinity, newest = 0, dated = 0;
+  for (const u of list) {
+    if (!u.ts) continue;
+    dated++;
+    if (u.ts < oldest) oldest = u.ts;
+    if (u.ts > newest) newest = u.ts;
+  }
+  if (dated < 3) return 0;   // too few dates to tell
+  return (exportDate || newest) - oldest <= YEAR_AND_A_BIT ? oldest : 0;
+}
+
+// Shows or hides the warning above the results. Returns true if shown. Not
+// reported to Analytics: it says something about the visitor's export.
+function showRangeWarning() {
+  const following = followingData || mergeUsers(ghostList.slice(), mutualList);
+  const since = cutShortSince(currentFollowers(), currentExportDate) || cutShortSince(following, currentExportDate);
+  document.getElementById('rangeWarning').hidden = !since;
+  document.getElementById('rangeWarningText').textContent = since
+    ? t('range_warning', 'One of its lists only goes back to {date}. If your account is older than that, people are missing, and some who do follow you can show up as not following you back. Before you unfollow anyone, export again with the date range set to All time.', { date: formatDay(since) })
+    : '';
+  return Boolean(since);
 }
 
 // The moment someone sees their results is when they are most grateful, so
@@ -691,6 +729,7 @@ function offerRestore() {
 
     document.getElementById('results').style.display = 'block';
     renderAllLists();
+    showRangeWarning();
     banner.classList.remove('visible');
     document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
     analyzed = true;
@@ -942,6 +981,12 @@ async function runCompare(fileList) {
     newFollowerList = after.filter(u => !beforeSet.has(u.username));
 
     showCompareResults(beforeDate, afterDate);
+    const since = cutShortSince(older.followers, older.date);
+    const warning = document.getElementById('compareWarning');
+    warning.hidden = !since;
+    warning.textContent = since
+      ? t('compare_range_warning', 'The export you added only goes back to {date}. If your account is older than that, these lists may be wrong. Compare exports made with All time.', { date: formatDay(since) })
+      : '';
     track('compare_completed');
   } catch {
     setCompareStatus(t('compare_unreadable', '✗ Could not read that file. Try the ZIP Instagram sent you, or unzip it and add followers_1.'), 'error');

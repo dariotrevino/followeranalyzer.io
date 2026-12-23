@@ -318,6 +318,10 @@
 
   .export-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 
+  .range-warning { margin-bottom: 18px; padding: 16px 20px; background: rgba(255,154,60,0.08); border: 1px solid rgba(255,154,60,0.45); border-radius: var(--radius); font-size: 14.5px; line-height: 1.6; color: var(--body); }
+  .range-warning strong { display: block; color: var(--accent2); font-size: 16px; }
+  .range-warning p { margin: 4px 0 8px; }
+
   /* Who unfollowed you */
   .compare-intro { margin-bottom: 14px; }
   .compare-intro p { margin-top: 6px; font-size: 14.5px; color: var(--body); max-width: 620px; }
@@ -510,6 +514,13 @@
   </section>
 
   <div id="results" class="narrow">
+    <!-- Shown when the export looks cut short (see "Incomplete exports" in app.js) -->
+    <div class="range-warning" id="rangeWarning" role="alert" hidden>
+      <strong>Esta exportação pode estar incompleta</strong>
+      <p id="rangeWarningText"></p>
+      <a href="#exportGuide">Como exportar desde o início</a>
+    </div>
+
     <!-- Post-analysis banner -->
     <div class="coffee-banner" id="coffeeBanner" role="region" aria-label="Apoie o Follower Analyzer">
       <div class="banner-cup" aria-hidden="true">☕</div>
@@ -648,6 +659,7 @@
           </div>
           <button type="button" class="text-btn" id="compareAgain">Comparar com outra exportação</button>
         </div>
+        <p class="range-warning" id="compareWarning" hidden></p>
         <div class="compare-stats">
           <div class="stat-card"><div class="stat-num orange" id="statUnfollowed">0</div><div class="stat-label">Deixaram de te seguir</div></div>
           <div class="stat-card"><div class="stat-num green" id="statNewFollowers">0</div><div class="stat-label">Novos seguidores</div></div>
@@ -712,7 +724,7 @@
             Toque em <strong>Personalizar exportação</strong> e configure três coisas:
             <div class="substeps">
               <div class="substep"><div class="substep-bullet"></div><span><strong>Informações:</strong> toque em "Personalizar informações", desmarque tudo e selecione <strong>Conexões &gt; Seguidores e seguindo</strong> apenas</span></div>
-              <div class="substep"><div class="substep-bullet"></div><span><strong>Intervalo de datas:</strong> escolha <strong>Desde o início</strong>. Isso é essencial, senão seus números ficam incompletos</span></div>
+              <div class="substep"><div class="substep-bullet"></div><span><strong>Intervalo de datas:</strong> escolha <strong>Desde o início</strong>. O Instagram costuma começar só com o último ano, e isso deixa gente de fora</span></div>
               <div class="substep"><div class="substep-bullet"></div><span><strong>Formato:</strong> escolha <strong>JSON</strong> ou <strong>HTML</strong>. Os dois funcionam</span></div>
             </div>
           </span>
