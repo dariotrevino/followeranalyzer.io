@@ -129,8 +129,8 @@ function sanitizeUsers(list) {
 // ── Usage counts ───────────────────────────────────────────────────────────
 //
 // Tells Google Analytics which steps and buttons are used, so we can see how
-// many visitors finish an analysis or click Buy me a coffee. Only the event
-// name and a fixed label from this file are sent. Never usernames, list
+// many visitors finish an analysis, get stuck on a file or click Buy me a
+// coffee. Only the event name and a fixed label from this file are sent. Never usernames, list
 // sizes, file names or anything else read from an export.
 function track(name, params) {
   try {
@@ -383,10 +383,11 @@ async function readZipLists(file) {
 let currentExportDate = 0;
 
 // A ZIP is a whole export, so the lists it holds replace what was loaded.
+// Returns why it didn't work (a fixed label for file_error), or '' if it did.
 async function handleZip(file) {
   if (!(await loadZipLib())) {
     note(t('zip_lib_failed', '✗ ZIP support did not load. Unzip the export and add the followers and following files instead.'), 'error');
-    return;
+    return 'zip_reader_not_loaded';
   }
   try {
     const { followers: allFollowers, following: allFollowing, folCount, fingCount, date } = await readZipLists(file);
@@ -397,14 +398,17 @@ async function handleZip(file) {
 
     if (!allFollowers.length && !allFollowing.length) {
       note(t('zip_empty', '✗ No followers or following lists found in {file}. Export “Followers and following” from Instagram, then add that ZIP.', { file: shortName(file.name) }), 'error');
+      return 'zip_without_lists';
     } else {
       const bits = [];
       if (allFollowers.length) bits.push(t('n_followers_files', '{n} followers file(s)', { n: num(folCount) }));
       if (allFollowing.length) bits.push(t('n_following_files', '{n} following file(s)', { n: num(fingCount) }));
       note(t('zip_read', '✓ Read {parts} from {file}', { parts: bits.join(t('and', ' and ')), file: shortName(file.name) }), 'ok');
+      return '';
     }
   } catch (err) {
     note(t('zip_unreadable', '✗ Could not read {file}. Try unzipping it and adding the files inside.', { file: shortName(file.name) }), 'error');
+    return 'zip_unreadable';
   }
 }
 
@@ -414,9 +418,15 @@ async function processDrop(files) {
   if (analyzed) startOver();
   dropNotes.length = 0;
   const skipped = [];
+  const problems = [];
+  let zipRead = false;
 
   for (const file of files) {
-    if (/\.zip$/i.test(file.name)) { await handleZip(file); continue; }
+    if (/\.zip$/i.test(file.name)) {
+      const problem = await handleZip(file);
+      if (problem) problems.push(problem); else zipRead = true;
+      continue;
+    }
 
     const kind = classifyPath(file.name);
     if (!kind) { skipped.push(file.name); continue; }
@@ -425,6 +435,7 @@ async function processDrop(files) {
       const users = parseFile(await readFile(file), file.name);
       if (!users.length) {
         note(t('file_empty', '✗ No accounts found in {file}. Is it the right file?', { file: shortName(file.name) }), 'error');
+        problems.push('no_accounts_in_file');
       } else {
         if (kind === 'followers') followersData = mergeUsers(followersData, users);
         else followingData = mergeUsers(followingData, users);
@@ -432,6 +443,7 @@ async function processDrop(files) {
       }
     } catch {
       note(t('file_unreadable', '✗ Could not read {file}.', { file: shortName(file.name) }), 'error');
+      problems.push('file_unreadable');
     }
   }
 
@@ -448,6 +460,15 @@ async function processDrop(files) {
   if (followersData && followingData && !filesReadyTracked) {
     filesReadyTracked = true;
     track('files_ready');
+  }
+
+  // At most one per attempt, and only if it left the visitor unable to analyze.
+  // One loose list on its own is not an error: the other is usually next.
+  if (!(followersData && followingData)) {
+    let reason = problems[0];
+    if (!reason && zipRead) reason = followersData ? 'following_missing' : 'followers_missing';
+    if (!reason && skipped.length === files.length) reason = 'wrong_file';
+    if (reason) track('file_error', { reason });
   }
 }
 
@@ -754,6 +775,14 @@ function openLinkedAnswer() {
 }
 window.addEventListener('hashchange', openLinkedAnswer);
 openLinkedAnswer();
+
+// Counted once per visit to the page, however the steps were opened.
+let exportStepsTracked = false;
+document.getElementById('exportGuide').addEventListener('toggle', e => {
+  if (!e.target.open || exportStepsTracked) return;
+  exportStepsTracked = true;
+  track('export_steps_opened');
+});
 
 
 function renderList(list, listId, mode) {
