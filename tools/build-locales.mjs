@@ -130,7 +130,8 @@ function build(lang) {
     return null;
   };
 
-  let html = read('index.html');
+  // Omit links to guides that have no localized equivalent yet.
+  let html = read('index.html').replace(/^ *<!-- English only -->[\s\S]*?<!-- End English only -->\n/gm, '');
 
   // 1. Exact replacements that are not about text: links, the current language…
   for (const [from, to] of loc.raw || []) {

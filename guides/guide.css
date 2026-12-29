@@ -53,6 +53,13 @@ li::marker { color: var(--accent); }
 strong { color: var(--text); font-weight: 500; }
 code { font-size: 13px; background: var(--surface); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; color: var(--text); }
 
+pre { margin: 16px 0; }
+pre code { display: block; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+table { width: 100%; margin: 18px 0; border-collapse: collapse; text-align: left; }
+th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); }
+th { background: var(--surface); color: var(--text); }
+td code { overflow-wrap: anywhere; }
+
 .note { margin-top: 22px; padding: 14px 18px; background: #1a1200; border: 1px solid #2e2000; border-radius: 10px; color: var(--accent2); font-size: 14px; }
 .note strong { color: var(--accent2); }
 
