@@ -172,6 +172,10 @@ function parseHTML(htmlText) {
   return users;
 }
 
+// The date format is built once and reused. Building it is slow, and doing it
+// for every account froze the page for seconds on large exports.
+const dayFormat = new Intl.DateTimeFormat(LOCALE, { year: 'numeric', month: 'short', day: 'numeric' });
+
 // JSON export:
 //   followers_1.json  →  array of { title, string_list_data: [{value, href, timestamp}] }
 //   following.json    →  { relationships_following: [ { title, string_list_data: [{href, timestamp}] } ] }
@@ -202,7 +206,7 @@ function parseJSON(jsonText) {
     if (Number.isFinite(stamp) && stamp > 0) {
       const d = new Date(stamp * 1000);
       if (!isNaN(d)) {
-        dateText = d.toLocaleDateString(LOCALE, { year: 'numeric', month: 'short', day: 'numeric' });
+        dateText = dayFormat.format(d);
         ts = stamp * 1000;
       }
     }
